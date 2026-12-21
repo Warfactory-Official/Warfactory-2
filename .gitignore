@@ -1,0 +1,15 @@
+# Built by tools/build-local-mods.sh from the sibling source trees, not committed.
+mods/*.jar
+# Frozen: Open-Persistence build broken, no CI source.
+!mods/openpersistence-*.jar
+
+# pakku export output
+build/
+
+# Anything a test launch leaves behind
+/saves/
+/logs/
+/crash-reports/
+/.fabric/
+/.mixin.out/
+/.client/

@@ -1,0 +1,8 @@
+{
+    "formatVersion": 1,
+    "packId": "wf2",
+    "packName": "Warfactory 2",
+    "channel": "https://cdn.warfactory.co/wf2/1.21.1/stable/channel.json",
+    "distributeClientContent": true,
+    "onUserEdit": "keep"
+}

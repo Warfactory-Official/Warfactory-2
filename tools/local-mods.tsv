@@ -1,0 +1,15 @@
+# Our mods not yet on repo.warfactory.co. Published ones are maven units in
+# ../content-director.json; move a row there once its artifact is deployed.
+#
+# Columns (tab separated):
+#   id           short name, used for --only and for log lines
+#   repo         source tree, relative to the parent of this pack
+#   task         gradle task that produces the jar
+#   libs         directory holding the jar, relative to the repo root
+#   glob         jar name pattern; also the pruning key, so a version bump
+#                replaces the old jar in mods/ instead of shipping beside it
+#   java         JDK major version the gradle launcher itself needs
+#
+# id	repo	task	libs	glob	java
+content-director	Content-Director	:neoforge:assemble	neoforge/build/libs	content-director-*.jar	21
+openpersistence	Open-Persistence	:1.21.1:neoforge:assemble	versions/1.21.1/neoforge/build/libs	openpersistence-1.21.1-NeoForge-*.jar	21

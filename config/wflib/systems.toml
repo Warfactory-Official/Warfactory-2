@@ -1,0 +1,4 @@
+[systems]
+	resistance = true
+	world = true
+	artifact = true

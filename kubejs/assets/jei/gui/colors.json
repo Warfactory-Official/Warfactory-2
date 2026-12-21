@@ -1,0 +1,16 @@
+{
+  "recipeCategoryTitleText": "0xFFE0E0E0",
+  "recipeCategoryIconText": "0xFFE0E0E0",
+  "recipeScrollBoxText": "0xFFE0E0E0",
+  "recipeTextWidgetText": "0xFFE0E0E0",
+  "recipeCookingTimeText": "0xFFA89984",
+  "recipeCookingExperienceText": "0xFFA89984",
+  "recipeFuelSmeltCountText": "0xFFA89984",
+  "recipeBrewingStepsText": "0xFFA89984",
+  "recipeCompostingChanceText": "0xFFA89984",
+  "tagInformationText": "0xFFA89984",
+  "lookupHistoryLine": "0xFFA89984",
+  "recipeTransferButtonHighlight": "0x80A4281D",
+  "ghostIngredientDragHoverHighlight": "0x80A4281D",
+  "ghostIngredientDragTargetHighlight": "0x40A4281D"
+}

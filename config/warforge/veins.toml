@@ -1,0 +1,186 @@
+# WarForge veins for WF2: WarForge defaults (ids 0-6) + gt-economy claim veins (alloc_params claim_veins).
+# Claim veins: overworld weight = econ share x 0.45 (dimension total <= 1.0, WarForge drops overflow); wealth by tier Steam/LV 1, MV 2, HV 3.
+# Placement is shaped by wfworld resource allocation (warforge:vein weight rules).
+
+iteration = 0
+megachunk_length = 32
+gradient_center_x = 0
+gradient_center_z = 0
+gradient_radius = 0
+gradient_frequency = 1.0
+
+[[veins]]
+id = 0
+key = "warforge.veins.iron"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.15 } ]
+components = [
+    { item = "minecraft:coal_ore", yield = 3.0 },
+    { item = "minecraft:iron_ore", yield = 2.0 },
+]
+
+[[veins]]
+id = 1
+key = "warforge.veins.copper"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.12 } ]
+components = [
+    { item = "minecraft:copper_ore", yield = 3.0 },
+]
+
+[[veins]]
+id = 2
+key = "warforge.veins.redstone_lapis"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.10 } ]
+components = [
+    { item = "minecraft:redstone_ore", yield = 2.0 },
+    { item = "minecraft:lapis_ore", yield = 1.5 },
+]
+
+[[veins]]
+id = 3
+key = "warforge.veins.gold"
+wealth = 2
+dims = [ { id = "minecraft:overworld", weight = 0.08 } ]
+components = [
+    { item = "minecraft:gold_ore", yield = 1.5 },
+]
+
+[[veins]]
+id = 4
+key = "warforge.veins.gold_diamond"
+wealth = 4
+dims = [ { id = "minecraft:overworld", weight = 0.04 } ]
+components = [
+    { item = "minecraft:gold_ore", yield = 1.0 },
+    { item = "minecraft:diamond_ore", yield = 0.5 },
+]
+
+[[veins]]
+id = 5
+key = "warforge.veins.emerald"
+wealth = 3
+dims = [ { id = "minecraft:overworld", weight = 0.03 } ]
+components = [
+    { item = "minecraft:emerald_ore", yield = 0.75 },
+]
+
+[[veins]]
+id = 6
+key = "warforge.veins.quartz"
+wealth = 1
+dims = [ { id = "minecraft:the_nether", weight = 0.25 } ]
+components = [
+    { item = "minecraft:nether_quartz_ore", yield = 4.0 },
+]
+
+[[veins]]
+id = 7
+key = "wf2.veins.iron"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.1881 } ]
+components = [
+    { item = "minecraft:raw_iron", yield = 2.0 },
+]
+
+[[veins]]
+id = 8
+key = "wf2.veins.copper"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.0725 } ]
+components = [
+    { item = "minecraft:raw_copper", yield = 2.0 },
+]
+
+[[veins]]
+id = 9
+key = "wf2.veins.aluminium"
+wealth = 2
+dims = [ { id = "minecraft:overworld", weight = 0.054 } ]
+components = [
+    { item = "gtceu:raw_aluminium", yield = 2.0 },
+]
+
+[[veins]]
+id = 10
+key = "wf2.veins.nickel"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.0355 } ]
+components = [
+    { item = "gtceu:raw_nickel", yield = 2.0 },
+]
+
+[[veins]]
+id = 11
+key = "wf2.veins.tin"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.0221 } ]
+components = [
+    { item = "gtceu:raw_tin", yield = 2.0 },
+]
+
+[[veins]]
+id = 12
+key = "wf2.veins.redstone_ruby"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.0189 } ]
+components = [
+    { item = "gtceu:raw_redstone", yield = 2.0 },
+    { item = "gtceu:raw_ruby", yield = 2.0 },
+]
+
+[[veins]]
+id = 13
+key = "wf2.veins.electrotine"
+wealth = 3
+dims = [ { id = "minecraft:overworld", weight = 0.0126 } ]
+components = [
+    { item = "gtceu:raw_electrotine", yield = 2.0 },
+]
+
+[[veins]]
+id = 14
+key = "wf2.veins.galena"
+wealth = 3
+dims = [ { id = "minecraft:overworld", weight = 0.0112 } ]
+components = [
+    { item = "gtceu:raw_galena", yield = 2.0 },
+    { item = "gtceu:raw_silver", yield = 2.0 },
+]
+
+[[veins]]
+id = 15
+key = "wf2.veins.coal"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.0085 } ]
+components = [
+    { item = "gtceu:raw_coal", yield = 2.0 },
+]
+
+[[veins]]
+id = 16
+key = "wf2.veins.gold"
+wealth = 3
+dims = [ { id = "minecraft:overworld", weight = 0.0085 } ]
+components = [
+    { item = "minecraft:raw_gold", yield = 2.0 },
+]
+
+[[veins]]
+id = 17
+key = "wf2.veins.manganese"
+wealth = 3
+dims = [ { id = "minecraft:overworld", weight = 0.0085 } ]
+components = [
+    { item = "gtceu:raw_pyrolusite", yield = 2.0 },
+]
+
+[[veins]]
+id = 18
+key = "wf2.veins.sulfur"
+wealth = 1
+dims = [ { id = "minecraft:overworld", weight = 0.0085 } ]
+components = [
+    { item = "gtceu:raw_sulfur", yield = 2.0 },
+]

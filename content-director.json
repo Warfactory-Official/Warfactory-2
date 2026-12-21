@@ -1,0 +1,109 @@
+{
+    "packId": "wf2",
+    "packName": "Warfactory 2",
+    "mavenRepository": "https://repo.warfactory.co/snapshots",
+    "mods": {
+        "ahf": {
+            "name": "Advanced Hitbox Framework",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.ahf:ahf-1.21.1-neoforge"
+            }
+        },
+        "wflib": {
+            "name": "WFLib",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.wflib:wflib-neoforge-1.21.1"
+            }
+        },
+        "gemrender": {
+            "name": "GemRender",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.gemrender:gemrender-1.21.1"
+            }
+        },
+        "wfmedical": {
+            "name": "Warfactory Medical",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.wfmedical:wfmedical"
+            }
+        },
+        "combinedassault": {
+            "name": "CombinedAssault",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.combinedassault:combinedassault"
+            }
+        },
+        "mineassault": {
+            "name": "MineAssault",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.mineassault:mineassault"
+            }
+        },
+        "boxy": {
+            "name": "Boxy",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.golem.boxy:boxy"
+            }
+        },
+        "voxy": {
+            "name": "Voxy",
+            "side": "client",
+            "source": {
+                "type": "github",
+                "repository": "Warfactory-Official/voxy",
+                "assetPattern": "^1\\.21\\.1-neoforge-voxy-.*\\.jar$"
+            }
+        },
+        "gtceu": {
+            "name": "GregTech CEu Modern (Tessellate-patched)",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.tessellate:gtceu-tessellate"
+            }
+        },
+        "ae2": {
+            "name": "Applied Energistics 2 (Tessellate-patched)",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.tessellate:appliedenergistics2-tessellate"
+            }
+        },
+        "wfweight": {
+            "name": "Ultimate Weight",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.wfweight:wfweight-1.21.1-neoforge"
+            }
+        },
+        "wfcore": {
+            "name": "Warfactory Core",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.norwood.wfcore:wfcore-1.21.1"
+            }
+        },
+        "warforge": {
+            "name": "WarForge Remaintained",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.flansmod.warforge:warforge-remaintained-1.21.1-neoforge"
+            }
+        },
+        "tessellate": {
+            "name": "Tessellate",
+            "side": "server",
+            "source": {
+                "type": "github",
+                "repository": "ColinVaughn/Tessellate",
+                "assetPattern": "^tessellate-neoforge-.*\\.jar$"
+            }
+        }
+    }
+}

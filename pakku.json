@@ -1,0 +1,57 @@
+{
+    "name": "Warfactory 2",
+    "version": "0.1.0",
+    "overrides": [
+        "config",
+        "defaultconfigs",
+        "kubejs",
+        "resourcepacks",
+        "journeymap/icon/theme/wf2",
+        "mods/content-director-1.1.0.jar",
+        "mods/openpersistence-1.21.1-NeoForge-1.1.0.jar"
+    ],
+    "projects": {
+        "sodium": {
+            "side": "CLIENT"
+        },
+        "dynamiclights-reforged": {
+            "side": "CLIENT"
+        },
+        "immediatelyfast": {
+            "side": "CLIENT"
+        },
+        "entityculling": {
+            "side": "CLIENT"
+        },
+        "betterf3": {
+            "side": "CLIENT"
+        },
+        "controlling": {
+            "side": "CLIENT"
+        },
+        "mouse-tweaks": {
+            "side": "CLIENT"
+        },
+        "model-gap-fix": {
+            "side": "CLIENT"
+        },
+        "sound-physics-remastered": {
+            "side": "CLIENT"
+        },
+        "reeses-sodium-options": {
+            "side": "CLIENT"
+        },
+        "extrasounds-forge": {
+            "side": "CLIENT"
+        },
+        "presence-footsteps-neoforge": {
+            "side": "CLIENT"
+        },
+        "dynamic-surroundings": {
+            "side": "CLIENT"
+        },
+        "lithosphere": {
+            "side": "BOTH"
+        }
+    }
+}

@@ -1,0 +1,64 @@
+@Library('wf-ci') _
+
+// Pack source = `checkout scm`; only Content-Director has a location constant here.
+def cdRemote = '/srv/pack-inputs/Content-Director.git'
+def cdBranch = 'master'
+def maContent = '/srv/pack-inputs/ma-content'
+def publishers = ['GemRender/main', 'Advanced-Hitbox-Framework/main', 'WfLib/main', 'CombinedAssault/main',
+    'MineAssault/master', 'WFMedical/neoforge-1.21.1', 'Warfctory-Modern-Core/1.21.1', 'WarForge-Remaintained/multi-version',
+    'Ultimate-Weight/master', 'Boxy/1.21.1', 'voxy/multiversion', 'Content-Director/master']
+
+properties([
+    buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: '3', daysToKeepStr: '30')),
+    disableConcurrentBuilds(abortPrevious: true),
+    pipelineTriggers([upstream(upstreamProjects: publishers.join(','), threshold: hudson.model.Result.SUCCESS)]),
+])
+
+if (env.CHANGE_ID || env.TAG_NAME) {
+    echo 'pack builds branch heads only'
+    return
+}
+
+stage('Await upstream') {
+    wfAwait(publishers)
+}
+
+node {
+    timeout(time: 90, unit: 'MINUTES') {
+        stage('Checkout') {
+            sh 'rm -rf "$WORKSPACE/.m2-ci"'
+            dir('Warfactory-2') {
+                checkout scm
+            }
+            dir('Content-Director') {
+                checkout([$class: 'GitSCM', branches: [[name: "*/${cdBranch}"]],
+                        userRemoteConfigs: [[url: cdRemote]]])
+            }
+        }
+        withEnv(["JDK_21=${env.JAVA_HOME_21}", "MA_CONTENT=${maContent}"]) {
+            wfBuild.withJdk('21') {
+                def opts = wfBuild.gradleOpts()
+                stage('Director') {
+                    dir('Content-Director') {
+                        sh "sh gradlew :cli:fatJar --no-daemon ${opts}"
+                    }
+                    dir('Warfactory-2') {
+                        sh "tools/build-local-mods.sh --only content-director ${opts}"
+                    }
+                }
+                stage('Pack') {
+                    dir('Warfactory-2') {
+                        sh '''
+set -e
+ls "$MA_CONTENT"/*/pack.mcmeta > /dev/null || { echo "MineAssault packs missing in $MA_CONTENT" >&2; exit 1; }
+tools/build-internal.sh
+'''
+                    }
+                }
+            }
+        }
+        stage('Archive') {
+            archiveArtifacts artifacts: 'Warfactory-2/build/internal/dist/*', fingerprint: false, onlyIfSuccessful: true
+        }
+    }
+}

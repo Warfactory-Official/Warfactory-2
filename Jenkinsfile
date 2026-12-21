@@ -12,6 +12,7 @@ properties([
     buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: '3', daysToKeepStr: '30')),
     disableConcurrentBuilds(abortPrevious: true),
     pipelineTriggers([upstream(upstreamProjects: publishers.join(','), threshold: hudson.model.Result.SUCCESS)]),
+    parameters([string(name: 'AWAIT_IGNORE', defaultValue: '', description: 'Comma-separated publisher jobs the await gate skips (explicit override, logged)')]),
 ])
 
 if (env.CHANGE_ID || env.TAG_NAME) {
@@ -20,7 +21,11 @@ if (env.CHANGE_ID || env.TAG_NAME) {
 }
 
 stage('Await upstream') {
-    wfAwait(publishers)
+    def ignored = (params.AWAIT_IGNORE ?: '').split(',').collect { it.trim() }.findAll { it }
+    if (ignored) {
+        echo "AWAIT_IGNORE: not awaiting ${ignored}"
+    }
+    wfAwait(publishers - ignored)
 }
 
 node {

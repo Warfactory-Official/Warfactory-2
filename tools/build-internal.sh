@@ -104,8 +104,12 @@ INSTALLER="$OUT/cache/neoforge-$LOADER-installer.jar"
 [ -f "$INSTALLER" ] || curl -fsSL -o "$INSTALLER" \
     "https://maven.neoforged.net/releases/net/neoforged/neoforge/$LOADER/neoforge-$LOADER-installer.jar"
 mkdir -p "$OUT/server"
-( cd "$OUT/server" && "$JAVA" -jar "$INSTALLER" --install-server . > "$OUT/cache/server-install.log" 2>&1 ) \
-    || { tail -20 "$OUT/cache/server-install.log"; exit 1; }
+for try in 1 2 3; do  # downloads from Mojang + NeoForge, no retry of its own
+    ( cd "$OUT/server" && "$JAVA" -jar "$INSTALLER" --install-server . > "$OUT/cache/server-install.log" 2>&1 ) && break
+    tail -20 "$OUT/cache/server-install.log"
+    [ "$try" -lt 3 ] || exit 1
+    sleep 20
+done
 rm -f "$OUT/server/"*installer*.log
 printf '\n-Xmx8G\n' >> "$OUT/server/user_jvm_args.txt"  # installer writes no trailing newline
 assemble "$OUT/server" server false

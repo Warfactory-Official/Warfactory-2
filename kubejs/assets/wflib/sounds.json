@@ -1,0 +1,44 @@
+{
+  "pda.click": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "wf2:ui/click_1",
+        "volume": 2.1723
+      },
+      {
+        "name": "wf2:ui/click_2",
+        "volume": 2.1723
+      },
+      {
+        "name": "wf2:ui/click_3",
+        "volume": 2.1723
+      },
+      {
+        "name": "wf2:ui/click_4",
+        "volume": 2.1723
+      }
+    ]
+  },
+  "pda.hover": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "wf2:ui/hover_1",
+        "volume": 0.3123
+      },
+      {
+        "name": "wf2:ui/hover_2",
+        "volume": 0.3123
+      },
+      {
+        "name": "wf2:ui/hover_3",
+        "volume": 0.3123
+      },
+      {
+        "name": "wf2:ui/hover_4",
+        "volume": 0.3123
+      }
+    ]
+  }
+}

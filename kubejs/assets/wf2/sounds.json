@@ -1,0 +1,44 @@
+{
+  "ui.button.hover": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "wf2:ui/hover_1",
+        "volume": 0.4372
+      },
+      {
+        "name": "wf2:ui/hover_2",
+        "volume": 0.4372
+      },
+      {
+        "name": "wf2:ui/hover_3",
+        "volume": 0.4372
+      },
+      {
+        "name": "wf2:ui/hover_4",
+        "volume": 0.4372
+      }
+    ]
+  },
+  "ui.button.release": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "wf2:ui/release_1",
+        "volume": 1.0142
+      },
+      {
+        "name": "wf2:ui/release_2",
+        "volume": 1.0142
+      },
+      {
+        "name": "wf2:ui/release_3",
+        "volume": 1.0142
+      },
+      {
+        "name": "wf2:ui/release_4",
+        "volume": 1.0142
+      }
+    ]
+  }
+}

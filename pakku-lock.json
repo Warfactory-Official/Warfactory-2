@@ -249,6 +249,46 @@
             ]
         },
         {
+            "pakku_id": "iC9QgFjXdFPnQ7CP",
+            "type": "MOD",
+            "side": "SERVER",
+            "slug": {
+                "modrinth": "c2me-ocl"
+            },
+            "name": {
+                "modrinth": "C2ME OpenCL Acceleration Module"
+            },
+            "id": {
+                "modrinth": "qtPMklut"
+            },
+            "files": [
+                {
+                    "type": "modrinth",
+                    "file_name": "c2me-neoforge-opts-accel-opencl-mc1.21.1-0.4.0-alpha.0.124.jar",
+                    "mc_versions": [
+                        "1.21.1"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "alpha",
+                    "url": "https://cdn.modrinth.com/data/qtPMklut/versions/4m9iAiSY/c2me-neoforge-opts-accel-opencl-mc1.21.1-0.4.0-alpha.0.124.jar",
+                    "id": "4m9iAiSY",
+                    "parent_id": "qtPMklut",
+                    "hashes": {
+                        "sha512": "9a84bcb7f17219afa3b8047eec6cfba7c4007bcc9414612758539afdd6623466080e33e197545156c8383cd5434489f9119c001fc4d59938e5e9b04d75ea806c",
+                        "sha1": "f0128cba97975fd0d10e6a2a9cfc7bf0264db35d"
+                    },
+                    "required_dependencies": [
+                        "COlSi5iR",
+                        "Ps1zyz6x"
+                    ],
+                    "size": 2992305,
+                    "date_published": "2026-10-27T17:03:24.319120Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "kafyiaReehZhqoJX",
             "type": "MOD",
             "side": "CLIENT",
@@ -350,6 +390,43 @@
                     "required_dependencies": [],
                     "size": 1163890,
                     "date_published": "2024-09-16T17:18:02.926305Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "Z6L4YCqzZHgnN1kh",
+            "type": "MOD",
+            "side": "BOTH",
+            "slug": {
+                "modrinth": "c2me-neoforge"
+            },
+            "name": {
+                "modrinth": "Concurrent Chunk Management Engine (NeoForge)"
+            },
+            "id": {
+                "modrinth": "COlSi5iR"
+            },
+            "files": [
+                {
+                    "type": "modrinth",
+                    "file_name": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+                    "mc_versions": [
+                        "1.21.1"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "alpha",
+                    "url": "https://cdn.modrinth.com/data/COlSi5iR/versions/VACgDPOc/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+                    "id": "VACgDPOc",
+                    "parent_id": "COlSi5iR",
+                    "hashes": {
+                        "sha512": "ad5675893a856663659b4d73285d154615e6c1924fef0f52513e3f07895ba474e3629778087aa8ec0edcfd802c21ee773f6483397bde858ff30a2b62887b208b",
+                        "sha1": "469497c209e77742a85020845a361851f14d99e2"
+                    },
+                    "required_dependencies": [],
+                    "size": 3717706,
+                    "date_published": "2026-10-27T17:03:23.507477Z"
                 }
             ]
         },
@@ -1251,7 +1328,7 @@
                 "C3ePDWU00BQf5Vpf"
             ],
             "type": "MOD",
-            "side": "SERVER",
+            "side": "BOTH",
             "slug": {
                 "modrinth": "lithosphere"
             },
@@ -1310,7 +1387,7 @@
             "files": [
                 {
                     "type": "curseforge",
-                    "file_name": "lithostitched-1.8.0+beta6-neoforge-21.1.jar",
+                    "file_name": "lithostitched-1.8.1-neoforge-21.1.jar",
                     "mc_versions": [
                         "1.21.1"
                     ],
@@ -1318,16 +1395,16 @@
                         "neoforge"
                     ],
                     "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/8819/894/lithostitched-1.8.0+beta6-neoforge-21.1.jar",
-                    "id": "8819894",
+                    "url": "https://edge.forgecdn.net/files/9170/709/lithostitched-1.8.1-neoforge-21.1.jar",
+                    "id": "9170709",
                     "parent_id": "936015",
                     "hashes": {
-                        "sha1": "b8526bb7fcfb844ce91513ab349c408dd1a8279e",
-                        "md5": "7b97d64f4a0e8f81ae43f7ae7e11d58b"
+                        "sha1": "88cdded5b617e19b4d2676948b5550699de23578",
+                        "md5": "0571ab03ec6ceae36d44fc7e2fba2261"
                     },
                     "required_dependencies": [],
-                    "size": 978169,
-                    "date_published": "2026-09-06T06:19:10.550Z"
+                    "size": 1023751,
+                    "date_published": "2026-10-14T08:23:50.537Z"
                 }
             ]
         },
@@ -1389,6 +1466,43 @@
                     "required_dependencies": [],
                     "size": 347841,
                     "date_published": "2026-12-20T03:03:01.477Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "aFmVH0KwMOSDnL8a",
+            "type": "MOD",
+            "side": "BOTH",
+            "slug": {
+                "modrinth": "mine-menu"
+            },
+            "name": {
+                "modrinth": "Mine Menu"
+            },
+            "id": {
+                "modrinth": "6HtC1GYa"
+            },
+            "files": [
+                {
+                    "type": "modrinth",
+                    "file_name": "MineMenu-neoforge-1.21.1-1.14.3.jar",
+                    "mc_versions": [
+                        "1.21.1"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://cdn.modrinth.com/data/6HtC1GYa/versions/RlkPlfMj/MineMenu-neoforge-1.21.1-1.14.3.jar",
+                    "id": "RlkPlfMj",
+                    "parent_id": "6HtC1GYa",
+                    "hashes": {
+                        "sha512": "64008e4b37ebae1ef464e877c0b345d65556903f88a2f7a82690dea16d069c221ce8d49889a6ce5ff8f2ec8c237376c556ac50266be2c8dfc6a23aee2ab53c9a",
+                        "sha1": "0e2b616e20dba83d73ca724774117202ead69d27"
+                    },
+                    "required_dependencies": [],
+                    "size": 314399,
+                    "date_published": "2026-11-02T18:34:55.533841Z"
                 }
             ]
         },
@@ -1585,6 +1699,71 @@
                     "required_dependencies": [],
                     "size": 10508,
                     "date_published": "2026-08-22T14:18:07.150Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "adwR3ueJOrwEsxLK",
+            "type": "MOD",
+            "side": "BOTH",
+            "slug": {
+                "curseforge": "no-recipe-book-system",
+                "modrinth": "no-recipe-book-system"
+            },
+            "name": {
+                "curseforge": "No Recipe Book System",
+                "modrinth": "No Recipe Book System"
+            },
+            "id": {
+                "curseforge": "1548750",
+                "modrinth": "yvLSV8zA"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "norecipebooksystem-universal-1.21.1-1.1.1.jar",
+                    "mc_versions": [
+                        "1.21.1"
+                    ],
+                    "loaders": [
+                        "fabric",
+                        "forge",
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9359/900/norecipebooksystem-universal-1.21.1-1.1.1.jar",
+                    "id": "9359900",
+                    "parent_id": "1548750",
+                    "hashes": {
+                        "sha1": "164bc4179031847888c060a70c4758bcc3d172a5",
+                        "md5": "9b73595a589b14b10de82c5e9345aef6"
+                    },
+                    "required_dependencies": [],
+                    "size": 82795,
+                    "date_published": "2026-10-29T07:32:45.640Z"
+                },
+                {
+                    "type": "modrinth",
+                    "file_name": "norecipebooksystem-universal-1.21.1-1.1.1.jar",
+                    "mc_versions": [
+                        "1.21.1"
+                    ],
+                    "loaders": [
+                        "fabric",
+                        "forge",
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://cdn.modrinth.com/data/yvLSV8zA/versions/p5LOmjdM/norecipebooksystem-universal-1.21.1-1.1.1.jar",
+                    "id": "p5LOmjdM",
+                    "parent_id": "yvLSV8zA",
+                    "hashes": {
+                        "sha512": "cd06e1a4e8cec652b778b09065d541d011c123b50944f4c597e6b280105337b2cc0ad16bfee1ec7bf8cd3f7ac3add178a6794d262d74fb7204073d7ee609fd9f",
+                        "sha1": "164bc4179031847888c060a70c4758bcc3d172a5"
+                    },
+                    "required_dependencies": [],
+                    "size": 82795,
+                    "date_published": "2026-10-29T07:30:50.176626Z"
                 }
             ]
         },

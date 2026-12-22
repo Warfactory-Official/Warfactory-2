@@ -12,10 +12,15 @@ delivered by [Content Director](../Content-Director).
 | Tessellate (stock) | `content-director.json` `tessellate` (GitHub release `ColinVaughn/Tessellate`) (`side: server`); Architectury = lockfile (BOTH) | every launch |
 | Voxy (our fork) | `content-director.json`, GitHub `latest` release | every launch |
 | Third-party | `pakku-lock.json` (CurseForge) | republish |
+| C2ME + C2ME OpenCL (`c2me-ocl`, `SERVER`) | `pakku-lock.json` (Modrinth); `config/c2me.toml` `openclAccel.enabled=false` | republish |
 | Our mods not yet on maven | `tools/local-mods.tsv` -> `mods/*.jar` overrides | republish |
 | config / defaultconfigs / kubejs / resourcepacks | pakku overrides -> drops | republish |
 | UI theme | `~/projects/wf2-ui-theme/tools/*.py` -> `kubejs/assets/<modid>` (not wflib/combinedassault/warforge/wf2) + `journeymap/icon/theme/wf2` (override; select `WF2` in JM options, config not shipped); KubeJS assets load on top, no player toggle | republish |
+| Loading-screen fox (FML earlydisplay 4.0.43) | NOT shipped: no loader hook; sheet `~/projects/wf2-ui-theme/pack/loading-screen/fox_running.png`, see `docs/loading-screen.md` | gap |
 | Splash texts (`kubejs/assets/minecraft/texts/splashes.txt`) | from Warfactory Lite 1.0.0 `splashtext.txt`; replaces vanilla splashes; read by the wfcore title via `SplashManager` | republish |
+
+- `c2me-ocl` jar = class major 69 => dedicated server needs JDK 25 (`run.sh` aborts on java < 25); client stays JDK 21 (module `SERVER`).
+- OpenCL accel OFF: Lithosphere uses `lithostitched:fast_noise/sin/shift/cellular/axis`; module docs: custom density functions unsupported. Re-enable only after worldgen A/B.
 
 Player/server instance = NeoForge + `mods/content-director-*.jar` + `config/content-director/director.json`.
 Everything else installs before FML scans `mods/`, same launch.
@@ -86,6 +91,7 @@ Root `.idea/runConfigurations/`:
   server can crash in service discovery, before the director runs => it cannot remove the jar itself.
 - `pakku rm`: answer the dependents prompt by hand; `yes |` also removes what depends on the target.
 - `mirror` off: CurseForge mods download from forgecdn, not our CDN.
+- `defaultconfigs/emi.css`: EMI reads it only while `config/emi.css` is absent => existing instances keep a `transparent` item list (no themed panel).
 - EMI required while GT 8 is in: GT `CategoryIcon` reads the JEI runtime at mod construction when EMI is absent
   => NPE.
 - First install of Sodium (or any jar declaring an FML discovery service) => director exits after install; the

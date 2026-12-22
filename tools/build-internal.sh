@@ -82,10 +82,12 @@ assemble "$OUT/client/minecraft" client true
 cat > "$OUT/client/instance.cfg" <<EOF
 InstanceType=OneSix
 name=Warfactory 2 Internal $RELEASE
+iconKey=warfactory2
 OverrideMemory=true
 MinMemAlloc=2048
 MaxMemAlloc=8192
 EOF
+cp "$PACK_DIR/tools/icon.png" "$OUT/client/warfactory2.png"  # Prism import: <iconKey>.png in the instance root
 cat > "$OUT/client/mmc-pack.json" <<EOF
 {
     "components": [
@@ -107,6 +109,15 @@ mkdir -p "$OUT/server"
 rm -f "$OUT/server/"*installer*.log
 printf '\n-Xmx8G\n' >> "$OUT/server/user_jvm_args.txt"  # installer writes no trailing newline
 assemble "$OUT/server" server false
+# c2me-ocl is Java 25 bytecode: fail fast on an older host java.
+python3 - "$OUT/server/run.sh" <<'EOF'
+import pathlib, sys
+run = pathlib.Path(sys.argv[1])
+lines = run.read_text().splitlines(keepends=True)
+guard = ('JV=$(java -version 2>&1 | sed -n \'s/.*version "\\([0-9]*\\).*/\\1/p\' | head -1)\n'
+         '[ "${JV:-0}" -ge 25 ] || { echo "Java 25+ required, found ${JV:-none}" >&2; exit 1; }\n')
+run.write_text(lines[0] + guard + "".join(lines[1:]))
+EOF
 
 echo ">> zips"
 ( cd "$OUT/client" && zip -qr -1 "$DIST/wf2-internal-client-$RELEASE.zip" . )

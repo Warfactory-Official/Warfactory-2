@@ -1,0 +1,23 @@
+{
+  "ui.button.click": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "wf2:ui/click_1",
+        "volume": 3.0412
+      },
+      {
+        "name": "wf2:ui/click_2",
+        "volume": 3.0412
+      },
+      {
+        "name": "wf2:ui/click_3",
+        "volume": 3.0412
+      },
+      {
+        "name": "wf2:ui/click_4",
+        "volume": 3.0412
+      }
+    ]
+  }
+}

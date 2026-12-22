@@ -52,6 +52,12 @@
         },
         "lithosphere": {
             "side": "BOTH"
+        },
+        "c2me-neoforge": {
+            "side": "BOTH"
+        },
+        "c2me-ocl": {
+            "side": "SERVER"
         }
     }
 }

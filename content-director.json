@@ -61,6 +61,13 @@
                 "assetPattern": "^1\\.21\\.1-neoforge-voxy-.*\\.jar$"
             }
         },
+        "wfchat": {
+            "name": "WF Chat",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.wf.wfchat:wfchat-1.21.1"
+            }
+        },
         "gtceu": {
             "name": "GregTech CEu Modern (Tessellate-patched)",
             "source": {

@@ -16,7 +16,7 @@ delivered by [Content Director](../Content-Director).
 | Our mods not yet on maven | `tools/local-mods.tsv` -> `mods/*.jar` overrides | republish |
 | config / defaultconfigs / kubejs / resourcepacks | pakku overrides -> drops | republish |
 | UI theme | `~/projects/wf2-ui-theme/tools/*.py` -> `kubejs/assets/<modid>` (not wflib/combinedassault/warforge/wf2) + `journeymap/icon/theme/wf2` (override; select `WF2` in JM options, config not shipped); KubeJS assets load on top, no player toggle | republish |
-| Loading-screen fox (FML earlydisplay 4.0.43) | NOT shipped: no loader hook; sheet `~/projects/wf2-ui-theme/pack/loading-screen/fox_running.png`, see `docs/loading-screen.md` | gap |
+| Loading window (`wf2-window`, wfcore repo) | `content-director.json`, maven; stays in the client zip | every launch; update => relaunch |
 | Splash texts (`kubejs/assets/minecraft/texts/splashes.txt`) | from Warfactory Lite 1.0.0 `splashtext.txt`; replaces vanilla splashes; read by the wfcore title via `SplashManager` | republish |
 
 - `c2me-ocl` jar = class major 69 => dedicated server needs JDK 25 (`run.sh` aborts on java < 25); client stays JDK 21 (module `SERVER`).
@@ -42,7 +42,7 @@ tools/build-internal.sh [--build-local]       # build/internal/dist: Prism clien
 tools/auto-build-internal.sh [--force]        # unattended (cron): pull, rebuild CLI + director jar, build if inputs changed
 ```
 
-- Zips omit maven units (`tools/unbundle-maven.py`): first launch needs repo.warfactory.co, then relaunch if an early service arrived.
+- Zips omit maven units except `wf2-window` (`tools/unbundle-maven.py`): first launch needs repo.warfactory.co, then relaunch if an early service arrived.
 - Extra MineAssault packs: `tools/internal-ma-packs.txt` (`ma_grenades`, `ma_underbarrel`; TACZ Default is CC BY-NC-ND => never on the public CDN).
 - Channel `internal` embedded at `config/content-director/internal/`, `local.json` -> it: snapshot units update every
   launch; lockfile mods, overrides, MA packs = next zip.

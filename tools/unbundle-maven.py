@@ -2,6 +2,8 @@
 """unbundle-maven.py <game dir>: drop maven units from an assembled instance; Content Director installs them at first launch."""
 import json, pathlib, sys
 
+KEEP = {"mod:wf2-window"}  # early service: downloaded => first launch asks for a relaunch
+
 game = pathlib.Path(sys.argv[1])
 director = game / "config/content-director"
 state = json.loads((director / "state.json").read_text())
@@ -9,7 +11,7 @@ state = json.loads((director / "state.json").read_text())
 size = 0
 dropped = []
 for unit in json.loads(manifest.read_text())["content"]:
-    if unit.get("source", {}).get("type") != "maven" or unit["id"] not in state["units"]:
+    if unit.get("source", {}).get("type") != "maven" or unit["id"] not in state["units"] or unit["id"] in KEEP:
         continue
     for file in state["units"].pop(unit["id"])["files"]:
         size += file["size"]

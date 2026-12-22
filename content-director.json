@@ -96,6 +96,14 @@
                 "coordinates": "com.norwood.wfcore:wfcore-1.21.1"
             }
         },
+        "wf2-window": {
+            "name": "Warfactory Loading Window",
+            "side": "client",
+            "source": {
+                "type": "maven",
+                "coordinates": "com.norwood.wfcore:wf2-window-1.21.1"
+            }
+        },
         "warforge": {
             "name": "WarForge Remaintained",
             "source": {

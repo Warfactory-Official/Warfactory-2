@@ -38,18 +38,15 @@ RELEASE="$VERSION-internal.$(date -u +%Y%m%d-%H%M)"
 CHANNEL="$OUT/cdn/internal"
 DIST="$OUT/dist"
 
-# Pack ids from internal-ma-packs.txt; every `mineassault.requires` must be selected too.
+# Pack ids from internal-ma-packs.txt.
 PACKS_OUT=$(python3 - "$MA_CONTENT" "$PACK_DIR/tools/internal-ma-packs.txt" <<'EOF'
-import fnmatch, json, pathlib, sys
+import fnmatch, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 lines = [l.strip() for l in open(sys.argv[2]) if l.strip() and not l.startswith("#")]
 include = [g for g in lines if not g.startswith("!")]
 exclude = [g[1:] for g in lines if g.startswith("!")]
 ids = sorted(p.name for p in root.iterdir() if (p / "pack.mcmeta").is_file()
              and any(fnmatch.fnmatch(p.name, g) for g in include) and not any(fnmatch.fnmatch(p.name, g) for g in exclude))
-missing = [(i, r) for i in ids for r in json.loads((root / i / "pack.mcmeta").read_text())["mineassault"].get("requires", []) if r not in ids]
-if missing:
-    sys.exit("unselected requires: " + ", ".join(f"{i} -> {r}" for i, r in missing))
 print("\n".join(ids))
 EOF
 )
@@ -75,10 +72,13 @@ assemble() {
     for id in "${PACKS[@]}"; do
         cp -rL "$MA_CONTENT/$id" "$game/mineassault/packs/$id"
     done
+    "$PACK_DIR/tools/check-ma-packs.py" "$game"
+    "$PACK_DIR/tools/unbundle-maven.py" "$game"
 }
 
 echo ">> client"
 assemble "$OUT/client/minecraft" client true
+"$PACK_DIR/tools/slim-voxy.py" "$OUT/client/minecraft"
 cat > "$OUT/client/instance.cfg" <<EOF
 InstanceType=OneSix
 name=Warfactory 2 Internal $RELEASE

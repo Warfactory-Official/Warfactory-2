@@ -10,7 +10,7 @@ delivered by [Content Director](../Content-Director).
 | Our mods on repo.warfactory.co | `content-director.json` `mods`, maven units | every launch (newest snapshot build) |
 | Tessellate-patched GregTech 8, AE2 | `content-director.json` `gtceu`, `ae2`, maven `com.wf.tessellate` | every launch (newest snapshot build) |
 | Tessellate (stock) | `content-director.json` `tessellate` (GitHub release `ColinVaughn/Tessellate`) (`side: server`); Architectury = lockfile (BOTH) | every launch |
-| Voxy (our fork) | `content-director.json`, GitHub `latest` release | every launch |
+| Voxy (our fork) | `content-director.json`, GitHub `latest` release; client zip: `tools/slim-voxy.py`. ARR, author permits our builds => NEVER on CurseForge/Modrinth | every launch (new release => full jar) |
 | Third-party | `pakku-lock.json` (CurseForge) | republish |
 | C2ME + C2ME OpenCL (`c2me-ocl`, `SERVER`) | `pakku-lock.json` (Modrinth); `config/c2me.toml` `openclAccel.enabled=false` | republish |
 | Our mods not yet on maven | `tools/local-mods.tsv` -> `mods/*.jar` overrides | republish |
@@ -42,6 +42,7 @@ tools/build-internal.sh [--build-local]       # build/internal/dist: Prism clien
 tools/auto-build-internal.sh [--force]        # unattended (cron): pull, rebuild CLI + director jar, build if inputs changed
 ```
 
+- Zips omit maven units (`tools/unbundle-maven.py`): first launch needs repo.warfactory.co, then relaunch if an early service arrived.
 - Extra MineAssault packs: `tools/internal-ma-packs.txt` (`ma_grenades`, `ma_underbarrel`; TACZ Default is CC BY-NC-ND => never on the public CDN).
 - Channel `internal` embedded at `config/content-director/internal/`, `local.json` -> it: snapshot units update every
   launch; lockfile mods, overrides, MA packs = next zip.

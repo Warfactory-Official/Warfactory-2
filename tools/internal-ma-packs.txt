@@ -3,4 +3,3 @@
 # Globs over pack dirs in ../MineAssault/content/client; `!glob` excludes.
 ma_grenades
 ma_underbarrel
-ma_synth

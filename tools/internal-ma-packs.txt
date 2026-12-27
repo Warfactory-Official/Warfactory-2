@@ -1,5 +1,4 @@
-# Extra MineAssault packs in internal builds: ma_grenades, ma_underbarrel only (internal-tier, user 2026-12-21).
+# Extra MineAssault packs in internal builds: ma_underbarrel only (internal-tier, user 2026-12-21).
 # TACZ Default is CC BY-NC-ND, never in a public build; armour/content packs excluded.
 # Globs over pack dirs in ../MineAssault/content/client; `!glob` excludes.
-ma_grenades
 ma_underbarrel

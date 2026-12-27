@@ -43,7 +43,7 @@ tools/auto-build-internal.sh [--force]        # unattended (cron): pull, rebuild
 ```
 
 - Zips omit maven units except `wf2-window` (`tools/unbundle-maven.py`): first launch needs repo.warfactory.co, then relaunch if an early service arrived.
-- Extra MineAssault packs: `tools/internal-ma-packs.txt` (`ma_grenades`, `ma_underbarrel`; TACZ Default is CC BY-NC-ND => never on the public CDN).
+- Extra MineAssault packs: `tools/internal-ma-packs.txt` (`ma_underbarrel`; TACZ Default is CC BY-NC-ND => never on the public CDN).
 - Channel `internal` embedded at `config/content-director/internal/`, `local.json` -> it: snapshot units update every
   launch; lockfile mods, overrides, MA packs = next zip.
 - MA packs untracked by the director => tester edits survive launches.

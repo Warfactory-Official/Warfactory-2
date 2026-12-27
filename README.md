@@ -83,7 +83,7 @@ Root `.idea/runConfigurations/`:
 - AE2 removed from `pakku-lock.json` (stock 19.2.17); fork base 19.2.20. ae2-things/ae2ct stay lockfile.
 - TODO verify after first successful CI publish (needs org secrets `WARFACTORY_MAVEN_USER`/`WARFACTORY_MAVEN_TOKEN`): `<repo>/com/wf/tessellate/<artifact>/maven-metadata.xml` resolves; `publish` + `plan` pick the jar.
 - TODO verify: Tessellate/architectury `side: server` accepted by a vanilla-mod-list client.
-- Not swapped (stock): Jade, voicechat, lithostitched, Hunger Strike, Lithium, KubeJS, Rhino, LDLib2, UMC, IR, Placebo.
+- Not swapped (stock): Jade, voicechat, lithostitched, Hunger Strike, Lithium, KubeJS, Rhino, LDLib2, Placebo.
 
 ## Rules
 

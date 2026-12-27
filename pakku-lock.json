@@ -1023,49 +1023,6 @@
             ]
         },
         {
-            "pakku_id": "PYJeQmYQDnvdqWy3",
-            "pakku_links": [
-                "vwGOtZec3dbFPUca",
-                "n65JSvTlq7B70L7F"
-            ],
-            "type": "MOD",
-            "slug": {
-                "curseforge": "immersive-railroading"
-            },
-            "name": {
-                "curseforge": "Immersive Railroading"
-            },
-            "id": {
-                "curseforge": "277736"
-            },
-            "files": [
-                {
-                    "type": "curseforge",
-                    "file_name": "ImmersiveRailroading-1.21.1-neoforge-1.11.0.jar",
-                    "mc_versions": [
-                        "1.21.1"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/8329/738/ImmersiveRailroading-1.21.1-neoforge-1.11.0.jar",
-                    "id": "8329738",
-                    "parent_id": "277736",
-                    "hashes": {
-                        "sha1": "8c1de7ffed23493ec4f94bcdf1c17c98e1a784f5",
-                        "md5": "fb426a5b89d6cb7a18b52996aeb416ef"
-                    },
-                    "required_dependencies": [
-                        "371784",
-                        "282613"
-                    ],
-                    "size": 107446257,
-                    "date_published": "2026-06-27T14:59:58.913Z"
-                }
-            ]
-        },
-        {
             "pakku_id": "58HtWyhwQ4PGSgWB",
             "type": "MOD",
             "slug": {
@@ -2167,67 +2124,6 @@
             ]
         },
         {
-            "pakku_id": "n65JSvTlq7B70L7F",
-            "type": "MOD",
-            "side": "BOTH",
-            "slug": {
-                "curseforge": "track-api",
-                "modrinth": "track-api"
-            },
-            "name": {
-                "curseforge": "Track API",
-                "modrinth": "Track API"
-            },
-            "id": {
-                "curseforge": "282613",
-                "modrinth": "JMOE5Khs"
-            },
-            "files": [
-                {
-                    "type": "curseforge",
-                    "file_name": "TrackAPI-1.21.1-neoforge-1.3.jar",
-                    "mc_versions": [
-                        "1.21.1"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/8246/445/TrackAPI-1.21.1-neoforge-1.3.jar",
-                    "id": "8246445",
-                    "parent_id": "282613",
-                    "hashes": {
-                        "sha1": "7519b5b6b0d428d8aea73ded287085d372ec279c",
-                        "md5": "1b80086804f87a25108e01c43ed54d30"
-                    },
-                    "required_dependencies": [],
-                    "size": 8850,
-                    "date_published": "2026-06-14T09:45:04.403Z"
-                },
-                {
-                    "type": "modrinth",
-                    "file_name": "TrackAPI-1.21.1-neoforge-1.3.jar",
-                    "mc_versions": [
-                        "1.21.1"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://cdn.modrinth.com/data/JMOE5Khs/versions/HUL3JKm5/TrackAPI-1.21.1-neoforge-1.3.jar",
-                    "id": "HUL3JKm5",
-                    "parent_id": "JMOE5Khs",
-                    "hashes": {
-                        "sha512": "b79e5962e0fd9beffd158022278f31ea504c798b10ba652c8136217bc65c841ddd1a14cadd0da8398d9eb85603cb1ffe947180d6b5ca8c68eb4522e390a5289c",
-                        "sha1": "7519b5b6b0d428d8aea73ded287085d372ec279c"
-                    },
-                    "required_dependencies": [],
-                    "size": 8850,
-                    "date_published": "2026-06-14T08:23:55.036812Z"
-                }
-            ]
-        },
-        {
             "pakku_id": "GpieNK7VcvHWWXUw",
             "type": "MOD",
             "side": "CLIENT",
@@ -2287,67 +2183,6 @@
                     "required_dependencies": [],
                     "size": 22456,
                     "date_published": "2024-10-23T12:22:19.008484Z"
-                }
-            ]
-        },
-        {
-            "pakku_id": "vwGOtZec3dbFPUca",
-            "type": "MOD",
-            "side": "BOTH",
-            "slug": {
-                "curseforge": "universal-mod-core",
-                "modrinth": "universal-mod-core"
-            },
-            "name": {
-                "curseforge": "Universal Mod Core",
-                "modrinth": "Universal Mod Core"
-            },
-            "id": {
-                "curseforge": "371784",
-                "modrinth": "SrlfFSm8"
-            },
-            "files": [
-                {
-                    "type": "curseforge",
-                    "file_name": "UniversalModCore-1.21.1-neoforge-1.3.1.jar",
-                    "mc_versions": [
-                        "1.21.1"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/8822/95/UniversalModCore-1.21.1-neoforge-1.3.1.jar",
-                    "id": "8822095",
-                    "parent_id": "371784",
-                    "hashes": {
-                        "sha1": "2d467f46c07483839be5d94b692b363f904a68db",
-                        "md5": "8dd387cada09b91601ef8b1d0bfeacd3"
-                    },
-                    "required_dependencies": [],
-                    "size": 906354,
-                    "date_published": "2026-09-06T13:01:19.810Z"
-                },
-                {
-                    "type": "modrinth",
-                    "file_name": "UniversalModCore-1.21.1-neoforge-1.3.1.jar",
-                    "mc_versions": [
-                        "1.21.1"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://cdn.modrinth.com/data/SrlfFSm8/versions/3xG7dUKo/UniversalModCore-1.21.1-neoforge-1.3.1.jar",
-                    "id": "3xG7dUKo",
-                    "parent_id": "SrlfFSm8",
-                    "hashes": {
-                        "sha512": "67dca315ebec8ff67b693b9c08daf8219e149e423487349330b6419557b1829ff3570c9c886b3cad1d35e67c2b5c6eaf58c466409d33ee481570338547e9e772",
-                        "sha1": "2d467f46c07483839be5d94b692b363f904a68db"
-                    },
-                    "required_dependencies": [],
-                    "size": 906354,
-                    "date_published": "2026-09-06T12:19:18.957424Z"
                 }
             ]
         },

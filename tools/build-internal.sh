@@ -59,6 +59,14 @@ rm -rf "$OUT/cdn" "$OUT/client" "$OUT/server" "$DIST"
 mkdir -p "$DIST" "$OUT/cache"
 "$JAVA" -jar "$CLI" publish --pakku "$PACK_DIR" --out "$OUT/cdn" --channel internal --release "$RELEASE"
 
+apply() {
+    for try in 1 2 3; do  # 60+ third-party downloads; finished ones are kept
+        "$JAVA" -jar "$CLI" apply --instance "$1" --side "$2" && return
+        sleep 15
+    done
+    return 1
+}
+
 # Installed state == embedded manifest => first launch keeps everything and only moves snapshot units.
 # MineAssault packs stay untracked: not in the manifest, never touched by the director.
 assemble() {
@@ -68,7 +76,7 @@ assemble() {
     cp -r "$CHANNEL" "$cd/internal"
     printf '{\n  "packId": "wf2",\n  "channel": "config/modpack-assembler/internal/channel.json",\n  "distributeClientContent": %s\n}\n' \
         "$client_content" > "$cd/local.json"
-    "$JAVA" -jar "$CLI" apply --instance "$game" --side "$side"
+    apply "$game" "$side"
     rm -rf "$cd/cache"
     for id in "${PACKS[@]}"; do
         cp -rL "$MA_CONTENT/$id" "$game/mineassault/packs/$id"
@@ -133,7 +141,7 @@ echo ">> zips"
 echo ">> panel bundle"
 rm -rf "$OUT/panel"
 mkdir -p "$OUT/panel"
-"$JAVA" -jar "$CLI" apply --instance "$OUT/server" --side server
+apply "$OUT/server" server
 rm -rf "$OUT/server/config/modpack-assembler/cache"
 tar -C "$OUT/server" -czf "$OUT/panel/wf2-server.tar.gz" .
 ls -la "$DIST"

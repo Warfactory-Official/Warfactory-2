@@ -7,7 +7,7 @@ delivered by [Modpack Assembler](../ModpackAssembler).
 
 | What | Where | Updates |
 |---|---|---|
-| Our mods on repo.warfactory.co | `modpack-assembler.json` `mods`, maven units | every launch (newest snapshot build) |
+| Our mods, published to repo.warfactory.co, downloaded from cdn.warfactory.co (same maven through Cloudflare's cache; `repo` stays DNS only: > 100 MB uploads) | `modpack-assembler.json` `mods`, maven units | every launch (newest snapshot build) |
 | Tessellate-patched GregTech 8, AE2 | `modpack-assembler.json` `gtceu`, `ae2`, maven `com.wf.tessellate` | every launch (newest snapshot build) |
 | Tessellate (stock) | `modpack-assembler.json` `tessellate` maven `com.wf.tessellate:tessellate-neoforge-held` = GitHub release jar of `ColinVaughn/Tessellate`, uploaded by hand (`side: server`); FIXME held at 1.4.2: 1.4.3 + 1.4.4 crash on any AE2 network (`EnergyServiceMixin` lock null); unhold once fixed upstream; Architectury = lockfile (BOTH) | every launch |
 | Voxy (our fork) | `modpack-assembler.json`, maven `com.golem.voxy`; client zip: `tools/slim-voxy.py`. ARR, author permits our builds => NEVER on CurseForge/Modrinth | every launch (new build => full jar) |
@@ -44,7 +44,7 @@ tools/build-internal.sh [--build-local]       # build/internal/dist: Prism clien
 tools/auto-build-internal.sh [--force]        # unattended (cron): pull, rebuild CLI + director jar, build if inputs changed
 ```
 
-- Zips omit maven units except `wf2-window` (`tools/unbundle-maven.py`): first launch needs repo.warfactory.co, then relaunch if an early service arrived.
+- Zips omit maven units except `wf2-window` (`tools/unbundle-maven.py`): first launch needs cdn.warfactory.co, then relaunch if an early service arrived.
 - Extra MineAssault packs: `tools/internal-ma-packs.txt` (`ma_underbarrel`; TACZ Default is CC BY-NC-ND => never on the public CDN).
 - Channel `internal` embedded at `config/modpack-assembler/internal/`, `local.json` -> it: snapshot units update every
   launch; lockfile mods, overrides, MA packs = next zip.

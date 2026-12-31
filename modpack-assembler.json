@@ -1,7 +1,7 @@
 {
     "packId": "wf2",
     "packName": "Warfactory 2",
-    "mavenRepository": "https://repo.warfactory.co/snapshots",
+    "mavenRepository": "https://cdn.warfactory.co/snapshots",
     "mods": {
         "ahf": {
             "name": "Advanced Hitbox Framework",

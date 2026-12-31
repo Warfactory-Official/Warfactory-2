@@ -56,18 +56,15 @@
             "name": "Voxy",
             "side": "client",
             "source": {
-                "type": "github",
-                "repository": "Warfactory-Official/voxy",
-                "assetPattern": "^1\\.21\\.1-neoforge-voxy-.*\\.jar$"
+                "type": "maven",
+                "coordinates": "com.golem.voxy:voxy-neoforge-1.21.1"
             }
         },
         "openpersistence": {
             "name": "Open Persistence",
             "source": {
-                "type": "github",
-                "repository": "Warfactory-Official/Open-Persistence",
-                "assetPattern": "^openpersistence-1\\.21\\.1-NeoForge-.*\\.jar$",
-                "prerelease": true
+                "type": "maven",
+                "coordinates": "com.wf.openpersistence:openpersistence-neoforge-1.21.1"
             }
         },
         "wfchat": {
@@ -124,9 +121,8 @@
             "name": "Tessellate",
             "side": "server",
             "source": {
-                "type": "github",
-                "repository": "ColinVaughn/Tessellate",
-                "assetPattern": "^tessellate-neoforge-1\\.4\\.2\\.jar$"
+                "type": "maven",
+                "coordinates": "com.wf.tessellate:tessellate-neoforge-held"
             }
         }
     }

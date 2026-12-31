@@ -2,7 +2,10 @@
 """unbundle-maven.py <game dir>: drop maven units from an assembled instance; Modpack Assembler installs them at first launch."""
 import json, pathlib, sys
 
-KEEP = {"mod:wf2-window"}  # early service: downloaded => first launch asks for a relaunch
+KEEP = {
+    "mod:wf2-window",  # early service: downloaded => first launch asks for a relaunch
+    "mod:voxy",  # slim-voxy.py
+}
 
 game = pathlib.Path(sys.argv[1])
 director = game / "config/modpack-assembler"

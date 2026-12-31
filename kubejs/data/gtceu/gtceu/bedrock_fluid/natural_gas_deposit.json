@@ -1,0 +1,14 @@
+{
+  "depleted_yield": 40,
+  "depletion_amount": 1,
+  "depletion_chance": 9,
+  "dimension_filter": [
+    "minecraft:overworld"
+  ],
+  "fluid": "gtceu:natural_gas",
+  "weight": 15,
+  "yield": {
+    "max": 460,
+    "min": 260
+  }
+}

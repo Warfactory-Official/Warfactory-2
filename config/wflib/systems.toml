@@ -2,3 +2,5 @@
 	resistance = true
 	world = true
 	artifact = true
+	zone_artifacts = true
+	anomaly = true

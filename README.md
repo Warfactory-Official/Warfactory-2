@@ -1,38 +1,40 @@
 # Warfactory 2
 
 Minecraft 1.21.1 / NeoForge 21.1.248 pack: authored with [pakku](https://github.com/juraj-hrivnak/Pakku),
-delivered by [Content Director](../Content-Director).
+delivered by [Modpack Assembler](../ModpackAssembler).
 
 ## Sources
 
 | What | Where | Updates |
 |---|---|---|
-| Our mods on repo.warfactory.co | `content-director.json` `mods`, maven units | every launch (newest snapshot build) |
-| Tessellate-patched GregTech 8, AE2 | `content-director.json` `gtceu`, `ae2`, maven `com.wf.tessellate` | every launch (newest snapshot build) |
-| Tessellate (stock) | `content-director.json` `tessellate` (GitHub release `ColinVaughn/Tessellate`) (`side: server`); Architectury = lockfile (BOTH) | every launch |
-| Voxy (our fork) | `content-director.json`, GitHub `latest` release; client zip: `tools/slim-voxy.py`. ARR, author permits our builds => NEVER on CurseForge/Modrinth | every launch (new release => full jar) |
+| Our mods on repo.warfactory.co | `modpack-assembler.json` `mods`, maven units | every launch (newest snapshot build) |
+| Tessellate-patched GregTech 8, AE2 | `modpack-assembler.json` `gtceu`, `ae2`, maven `com.wf.tessellate` | every launch (newest snapshot build) |
+| Tessellate (stock) | `modpack-assembler.json` `tessellate` (GitHub release `ColinVaughn/Tessellate`) (`side: server`); Architectury = lockfile (BOTH) | every launch |
+| Voxy (our fork) | `modpack-assembler.json`, GitHub `latest` release; client zip: `tools/slim-voxy.py`. ARR, author permits our builds => NEVER on CurseForge/Modrinth | every launch (new release => full jar) |
 | Third-party | `pakku-lock.json` (CurseForge) | republish |
 | C2ME + C2ME OpenCL (`c2me-ocl`, `SERVER`) | `pakku-lock.json` (Modrinth); `config/c2me.toml` `openclAccel.enabled=false` | republish |
 | Our mods not yet on maven | `tools/local-mods.tsv` -> `mods/*.jar` overrides | republish |
 | config / defaultconfigs / kubejs / resourcepacks | pakku overrides -> drops | republish |
 | UI theme | `~/projects/wf2-ui-theme/tools/*.py` -> `kubejs/assets/<modid>` (not wflib/combinedassault/warforge/wf2) + `journeymap/icon/theme/wf2` (override; select `WF2` in JM options, config not shipped); KubeJS assets load on top, no player toggle | republish |
-| Loading window (`wf2-window`, wfcore repo) | `content-director.json`, maven; stays in the client zip | every launch; update => relaunch |
+| Recommended shader pack (`shaderpacks/photon-wf2.zip`) | Photon 1.4 without clouds, faster passes, own overcast for rain; patch + tools `~/.cache/photon-wf2`. Off by default (`config/iris.properties`). TODO: Nvidia, motion untested; no cloud mod yet | republish |
+| Loading window (`wf2-window`, wfcore repo) | `modpack-assembler.json`, maven; stays in the client zip | every launch; update => relaunch |
 | Splash texts (`kubejs/assets/minecraft/texts/splashes.txt`) | from Warfactory Lite 1.0.0 `splashtext.txt`; replaces vanilla splashes; read by the wfcore title via `SplashManager` | republish |
 
 - `c2me-ocl` jar = class major 69 => dedicated server needs JDK 25 (`run.sh` aborts on java < 25); client stays JDK 21 (module `SERVER`).
+- New dedicated-server world: `level-type=wflib\:warfactory` in `server.properties`; default => stock terrain, no resource rules.
 - OpenCL accel OFF: Lithosphere uses `lithostitched:fast_noise/sin/shift/cellular/axis`; module docs: custom density functions unsupported. Re-enable only after worldgen A/B.
 
-Player/server instance = NeoForge + `mods/content-director-*.jar` + `config/content-director/director.json`.
+Player/server instance = NeoForge + `mods/modpack-assembler-*.jar` + `config/modpack-assembler/assembler.json`.
 Everything else installs before FML scans `mods/`, same launch.
 
 ## Publish
 
 ```sh
 tools/build-local-mods.sh                     # local-mods.tsv rows -> mods/, pakku.json overrides
-java -jar ../Content-Director/cli/build/libs/cli-1.1.0-all.jar publish --pakku . --out <cdn> --channel stable
+java -jar ../ModpackAssembler/cli/build/libs/cli-2.0.0-all.jar publish --pakku . --out <cdn> --channel stable
 ```
 
-Upload `<cdn>` to `cdn.warfactory.co/wf2/1.21.1/`. Local test: `config/content-director/local.json`
+Upload `<cdn>` to `cdn.warfactory.co/wf2/1.21.1/`. Local test: `config/modpack-assembler/local.json`
 `{ "channel": "file:///<cdn>/stable/channel.json" }`.
 
 ## Internal build (dev team only)
@@ -44,7 +46,7 @@ tools/auto-build-internal.sh [--force]        # unattended (cron): pull, rebuild
 
 - Zips omit maven units except `wf2-window` (`tools/unbundle-maven.py`): first launch needs repo.warfactory.co, then relaunch if an early service arrived.
 - Extra MineAssault packs: `tools/internal-ma-packs.txt` (`ma_underbarrel`; TACZ Default is CC BY-NC-ND => never on the public CDN).
-- Channel `internal` embedded at `config/content-director/internal/`, `local.json` -> it: snapshot units update every
+- Channel `internal` embedded at `config/modpack-assembler/internal/`, `local.json` -> it: snapshot units update every
   launch; lockfile mods, overrides, MA packs = next zip.
 - MA packs untracked by the director => tester edits survive launches.
 - Server zip: NeoForge installed, `eula.txt` absent.
@@ -56,11 +58,11 @@ tools/auto-build-internal.sh [--force]        # unattended (cron): pull, rebuild
 `./run-client.sh [--local] [--server-connect host[:port]] [--dry-run] [--no-launch]`
 
 - Offline session: `WF_USER` (default `Dev`), UUID = v3 `OfflinePlayer:<name>`.
-- Flow: `publish --mirror none` -> `apply --side client` + `verify` (Content Director CLI, maven snapshots newest) -> portablemc installs `neoforge::<pakku-lock loader>` -> launch. `side: server` units (Tessellate) skipped.
+- Flow: `publish --mirror none` -> `apply --side client` + `verify` (Modpack Assembler CLI, maven snapshots newest) -> portablemc installs `neoforge::<pakku-lock loader>` -> launch. `side: server` units (Tessellate) skipped.
 - `--local`: own mods built from sibling repos (system `gradle assemble`, `flock /tmp/wf-gradle.lock`) replace maven jars; director jar removed from instance. `WF_LOCAL_ONLY=wflib,boxy` subset. Ids: ahf gemrender wflib wfmedical combinedassault mineassault boxy wfcore warforge wfweight. wfcore builds the checked-out branch (CI = `1.21.1`).
 - `--dry-run`: publish + `plan` + command; nothing installed. `--no-launch`: everything but the launch (downloads ~0.7 GB mods + MC).
 - env: `WF_XMX` (8G), `WF_JVM_ARGS`, `WF_DEBUG_PORT` (game JVM dials `localhost:<port>`, `server=n`), `WF_INSTANCE` (`../run/wf2-client`), `WF_MAIN_DIR` (`~/.local/share/wf2-client`: versions/libraries/assets/cdn), `WF_CD_CLI`, `JDK_21`/`JDK_25`, `PMC_VERSION`.
-- Needs: JDK 21 (autodetect `~/.jdks/temurin-21*`, `/usr/lib/jvm/java-21-openjdk`), `uvx`, `python3`, Content-Director `cli-*-all.jar` built; `--local` also JDK 25 for GemRender/WarForge/UW.
+- Needs: JDK 21 (autodetect `~/.jdks/temurin-21*`, `/usr/lib/jvm/java-21-openjdk`), `uvx`, `python3`, ModpackAssembler `cli-*-all.jar` built; `--local` also JDK 25 for GemRender/WarForge/UW.
 - Re-run = refresh snapshots; previous `--local` jars removed first (`<instance>/.wf-local-jars`).
 
 ## IDEA run configs
@@ -102,6 +104,4 @@ Root `.idea/runConfigurations/`:
 
 ## Gaps
 
-- `openpersistence` not on maven => local jar, frozen per build.
-- Open-Persistence build broken: `dev.prism.settings` `version "+"` pulls a Loom needing Gradle 9.7.
 - GemRender production: `libktx.so` / `ktx.dll` not found (natives jar only in `META-INF/jarjar`) => atlases stay RGBA8.

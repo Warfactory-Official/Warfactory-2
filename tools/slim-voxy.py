@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """slim-voxy.py <game dir>: drop bundled natives for platforms Voxy cannot run on (it ships zstd natives for win/linux x64 only).
 
-state.json `sha256`/`size` follow the slim jar, `sourceHash` stays the asset's => Content Director keeps it until the next Voxy release.
+state.json `sha256`/`size` follow the slim jar, `sourceHash` stays the asset's => Modpack Assembler keeps it until the next Voxy release.
 """
 import hashlib, io, json, pathlib, re, sys, zipfile
 
@@ -44,7 +44,7 @@ def slim(name, body):
 
 
 game = pathlib.Path(sys.argv[1])
-state_path = game / "config/content-director/state.json"
+state_path = game / "config/modpack-assembler/state.json"
 state = json.loads(state_path.read_text())
 
 

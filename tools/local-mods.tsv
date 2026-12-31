@@ -1,5 +1,5 @@
 # Our mods not yet on repo.warfactory.co. Published ones are maven units in
-# ../content-director.json; move a row there once its artifact is deployed.
+# ../modpack-assembler.json; move a row there once its artifact is deployed.
 #
 # Columns (tab separated):
 #   id           short name, used for --only and for log lines
@@ -11,5 +11,5 @@
 #   java         JDK major version the gradle launcher itself needs
 #
 # id	repo	task	libs	glob	java
-content-director	Content-Director	:neoforge:assemble	neoforge/build/libs	content-director-*.jar	21
+modpack-assembler	ModpackAssembler	:neoforge:assemble	neoforge/build/libs	modpack-assembler-*.jar	21
 openpersistence	Open-Persistence	:1.21.1:neoforge:assemble	versions/1.21.1/neoforge/build/libs	openpersistence-1.21.1-NeoForge-*.jar	21

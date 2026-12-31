@@ -1,12 +1,12 @@
 @Library('wf-ci') _
 
-// Pack source = `checkout scm`; only Content-Director has a location constant here.
-def cdRemote = '/srv/pack-inputs/Content-Director.git'
+// Pack source = `checkout scm`; only ModpackAssembler has a location constant here.
+def cdRemote = '/srv/pack-inputs/ModpackAssembler.git'
 def cdBranch = 'master'
 def maContent = '/srv/pack-inputs/ma-content'
 def publishers = ['GemRender/main', 'Advanced-Hitbox-Framework/main', 'WfLib/main', 'CombinedAssault/main',
     'MineAssault/master', 'WFMedical/neoforge-1.21.1', 'Warfctory-Modern-Core/1.21.1', 'WarForge-Remaintained/multi-version',
-    'Ultimate-Weight/master', 'Boxy/1.21.1', 'voxy/multiversion', 'Content-Director/master']
+    'Ultimate-Weight/master', 'Boxy/1.21.1', 'voxy/multiversion', 'ModpackAssembler/master']
 
 properties([
     buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: '3', daysToKeepStr: '30')),
@@ -35,7 +35,7 @@ node {
             dir('Warfactory-2') {
                 checkout scm
             }
-            dir('Content-Director') {
+            dir('ModpackAssembler') {
                 checkout([$class: 'GitSCM', branches: [[name: "*/${cdBranch}"]],
                         userRemoteConfigs: [[url: cdRemote]]])
             }
@@ -44,11 +44,11 @@ node {
             wfBuild.withJdk('21') {
                 def opts = wfBuild.gradleOpts()
                 stage('Director') {
-                    dir('Content-Director') {
+                    dir('ModpackAssembler') {
                         sh "sh gradlew :cli:fatJar --no-daemon ${opts}"
                     }
                     dir('Warfactory-2') {
-                        sh "tools/build-local-mods.sh --only content-director ${opts}"
+                        sh "tools/build-local-mods.sh --only modpack-assembler ${opts}"
                     }
                 }
                 stage('Pack') {

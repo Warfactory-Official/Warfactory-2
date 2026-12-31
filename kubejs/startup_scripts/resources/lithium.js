@@ -1,0 +1,10 @@
+// 16 blocks x 2500 = 40k ore. No scatter: placed by allocation rules, node or region only.
+WFDeposits.add('wf2:lithium_deposit')
+    .name('wf2.deposit.lithium')
+    .texture('minecraft:block/stone')
+    .overlay('gtceu:block/material_sets/dull/ore')
+    .prospectorMaterial('lithium')
+    .dimension('minecraft:overworld')
+    .clusterSize(4, 4).yield(2500, 2500)
+    .stock(false)
+    .register()

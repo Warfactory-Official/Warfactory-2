@@ -1,0 +1,88 @@
+[precision]
+hudDecimals = 1
+tooltipDecimals = 1
+stackDecimals = 2
+
+[limits]
+defaultCarryCapacityKg = 80.0
+hardLockWeightKg = 220.0
+enableFailsafeFullScan = true
+fullScanIntervalTicks = 600
+
+[rules.exact]
+"minecraft:shield" = 5.0
+"minecraft:elytra" = 6.0
+
+[rules.wildcards]
+
+[rules.tags]
+
+[groupLimits]
+
+[equipmentBonuses.exact]
+
+[equipmentBonuses.wildcards]
+
+[[movement.thresholds]]
+percent = 0.5
+speedMultiplier = 0.92
+jumpMultiplier = 0.96
+
+[[movement.thresholds]]
+percent = 0.75
+speedMultiplier = 0.78
+jumpMultiplier = 0.86
+
+[[movement.thresholds]]
+percent = 1.0
+speedMultiplier = 0.55
+jumpMultiplier = 0.65
+
+[[movement.thresholds]]
+percent = 1.2
+speedMultiplier = 0.18
+jumpMultiplier = 0.25
+
+[fallDamage]
+enabled = true
+startLoadPercent = 0.85
+extraDamageMultiplierPerLoadPercent = 1.2
+hardLockMultiplierBonus = 0.75
+maxDamageMultiplier = 3.5
+
+[overweightDamage]
+enabled = false
+startLoadPercent = 1.2
+damagePerInterval = 1.0
+extraDamagePerLoadPercent = 2.0
+hardLockDamageBonus = 1.0
+maxDamagePerInterval = 6.0
+intervalTicks = 40
+minHealth = 0.0
+
+[stamina]
+enabled = true
+totalStamina = 100.0
+sprintStaminaLossRate = 0.1
+jumpStaminaLoss = 2.0
+staminaGainRate = 0.08
+exhaustionThreshold = 1.0
+recoveryPercent = 0.3
+drainWhileRunning = true
+drainOnJump = true
+
+[[stamina.penalties]]
+percent = 0.5
+useMultiplier = 1.1
+
+[[stamina.penalties]]
+percent = 0.75
+useMultiplier = 1.35
+
+[[stamina.penalties]]
+percent = 1.0
+useMultiplier = 1.7
+
+[[stamina.penalties]]
+percent = 1.2
+useMultiplier = 2.2

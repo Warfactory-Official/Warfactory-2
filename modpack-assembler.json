@@ -61,6 +61,15 @@
                 "assetPattern": "^1\\.21\\.1-neoforge-voxy-.*\\.jar$"
             }
         },
+        "openpersistence": {
+            "name": "Open Persistence",
+            "source": {
+                "type": "github",
+                "repository": "Warfactory-Official/Open-Persistence",
+                "assetPattern": "^openpersistence-1\\.21\\.1-NeoForge-.*\\.jar$",
+                "prerelease": true
+            }
+        },
         "wfchat": {
             "name": "WF Chat",
             "source": {

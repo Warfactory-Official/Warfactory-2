@@ -184,3 +184,12 @@ dims = [ { id = "minecraft:overworld", weight = 0.0085 } ]
 components = [
     { item = "gtceu:raw_sulfur", yield = 2.0 },
 ]
+
+[[veins]]
+id = 19
+key = "wf2.veins.beryllium"
+wealth = 2
+dims = [ { id = "minecraft:overworld", weight = 0.0085 } ]
+components = [
+    { item = "gtceu:raw_beryllium", yield = 2.0 },
+]

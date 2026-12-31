@@ -1,0 +1,14 @@
+{
+  "depleted_yield": 8,
+  "depletion_amount": 1,
+  "depletion_chance": 9,
+  "dimension_filter": [
+    "minecraft:the_nether"
+  ],
+  "fluid": "gtceu:natural_gas",
+  "weight": 35,
+  "yield": {
+    "max": 60,
+    "min": 30
+  }
+}

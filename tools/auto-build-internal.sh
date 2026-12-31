@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Unattended internal build: pull sources -> Content Director CLI + local mods -> tools/build-internal.sh.
+# Unattended internal build: pull sources -> Modpack Assembler CLI + local mods -> tools/build-internal.sh.
 # Inputs unchanged since the last successful run => no rebuild.
 #
 #   tools/auto-build-internal.sh              pull, build if inputs changed
@@ -15,7 +15,7 @@ SRC_ROOT="$(dirname "$PACK_DIR")"
 JDK_21="${JDK_21:-/usr/lib/jvm/java-21-openjdk}"
 STAMP="$PACK_DIR/build/internal/.inputs.sha256"
 # Trees the build reads: director CLI + jar, MineAssault packs.
-REPOS=(Content-Director MineAssault)
+REPOS=(ModpackAssembler MineAssault)
 PULL=1
 FORCE=0
 
@@ -53,9 +53,9 @@ inputs() {
     done
     # MA pack trees are gitignored => stat, not git.
     find -L "$SRC_ROOT/MineAssault/content/client" -type f -printf '%P %s %T@\n' | sort
-    # mods/content-director-* is rebuilt every run; covered by its git state above.
-    ( cd "$PACK_DIR" && find pakku.json pakku-lock.json content-director.json tools config defaultconfigs kubejs \
-        resourcepacks mods -type f ! -name 'content-director-*.jar' -print0 | sort -z | xargs -0 sha256sum )
+    # mods/modpack-assembler-* is rebuilt every run; covered by its git state above.
+    ( cd "$PACK_DIR" && find pakku.json pakku-lock.json modpack-assembler.json tools config defaultconfigs kubejs \
+        resourcepacks mods -type f ! -name 'modpack-assembler-*.jar' -print0 | sort -z | xargs -0 sha256sum )
 }
 SUM="$(inputs | sha256sum | cut -d' ' -f1)"
 if [ "$FORCE" -eq 0 ] && [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$SUM" ] && compgen -G "$PACK_DIR/build/internal/dist/*.zip" > /dev/null; then
@@ -63,10 +63,9 @@ if [ "$FORCE" -eq 0 ] && [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$SUM" ] && co
     exit 0
 fi
 
-echo ">> Content Director CLI"
-( cd "$SRC_ROOT/Content-Director" && JAVA_HOME="$JDK_21" sh gradlew :cli:fatJar -q ) < /dev/null
-# FIXME: openpersistence omitted: Open-Persistence build broken (README Gaps) => frozen jar in mods/.
-"$PACK_DIR/tools/build-local-mods.sh" --only content-director
+echo ">> Modpack Assembler CLI"
+( cd "$SRC_ROOT/ModpackAssembler" && JAVA_HOME="$JDK_21" sh gradlew :cli:fatJar -q ) < /dev/null
+"$PACK_DIR/tools/build-local-mods.sh" --only modpack-assembler
 "$PACK_DIR/tools/build-internal.sh"
 
 echo "$SUM" > "$STAMP"

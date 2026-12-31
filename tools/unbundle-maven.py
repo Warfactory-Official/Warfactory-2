@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""unbundle-maven.py <game dir>: drop maven units from an assembled instance; Content Director installs them at first launch."""
+"""unbundle-maven.py <game dir>: drop maven units from an assembled instance; Modpack Assembler installs them at first launch."""
 import json, pathlib, sys
 
 KEEP = {"mod:wf2-window"}  # early service: downloaded => first launch asks for a relaunch
 
 game = pathlib.Path(sys.argv[1])
-director = game / "config/content-director"
+director = game / "config/modpack-assembler"
 state = json.loads((director / "state.json").read_text())
 (manifest,) = (director / "internal/releases").glob("*/manifest.json")
 size = 0

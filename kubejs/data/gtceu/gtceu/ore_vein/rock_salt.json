@@ -1,0 +1,58 @@
+{
+  "biomes": "#minecraft:is_overworld",
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 52,
+    "min_inclusive": 40
+  },
+  "density": 0.6,
+  "dimension_filter": [
+    "minecraft:overworld"
+  ],
+  "discard_chance_on_air_exposure": 0.0,
+  "generator": {
+    "type": "gtceu:layer",
+    "layer_patterns": [
+      [
+        {
+          "max_size": 4,
+          "min_size": 2,
+          "targets": [
+            "gtceu:rock_salt"
+          ],
+          "weight": 3
+        },
+        {
+          "max_size": 2,
+          "min_size": 1,
+          "targets": [
+            "gtceu:salt"
+          ],
+          "weight": 2
+        }
+      ]
+    ]
+  },
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "max_inclusive": {
+        "absolute": 75
+      },
+      "min_inclusive": {
+        "absolute": 40
+      }
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:salt",
+      "density": 0.2,
+      "placement": "surface",
+      "radius": 5
+    }
+  ],
+  "layer": "gtceu:stone",
+  "weight": 80
+}

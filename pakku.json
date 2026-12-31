@@ -6,12 +6,15 @@
         "defaultconfigs",
         "kubejs",
         "resourcepacks",
+        "shaderpacks/photon-wf2.zip",
         "journeymap/icon/theme/wf2",
-        "mods/content-director-1.1.0.jar",
-        "mods/openpersistence-1.21.1-NeoForge-1.1.0.jar"
+        "mods/modpack-assembler-2.0.0.jar"
     ],
     "projects": {
         "sodium": {
+            "side": "CLIENT"
+        },
+        "irisshaders": {
             "side": "CLIENT"
         },
         "dynamiclights-reforged": {

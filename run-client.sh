@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline-session WF2 client: Content Director resolves the mod set, portablemc installs NeoForge and launches.
+# Offline-session WF2 client: Modpack Assembler resolves the mod set, portablemc installs NeoForge and launches.
 #
 #   ./run-client.sh                        resolve mods, install loader, launch
 #   ./run-client.sh --local                own mods from sibling repos (system gradle) instead of maven
@@ -8,7 +8,7 @@
 #   ./run-client.sh --no-launch            resolve + install only
 #
 # env: WF_USER=Dev WF_XMX=8G WF_JVM_ARGS= WF_DEBUG_PORT=<port> WF_INSTANCE=<src root>/run/wf2-client WF_MAIN_DIR=~/.local/share/wf2-client
-#      WF_CD_CLI=<Content-Director cli-*-all.jar> JDK_21 JDK_25 WF_LOCAL_ONLY=wflib,combinedassault PMC_VERSION=5.0.6
+#      WF_CD_CLI=<ModpackAssembler cli-*-all.jar> JDK_21 JDK_25 WF_LOCAL_ONLY=wflib,combinedassault PMC_VERSION=5.0.6
 set -euo pipefail
 
 PACK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -73,9 +73,9 @@ find_jdk() {
 JDK21="$(find_jdk 21)"
 JAVA="$JDK21/bin/java"
 
-# ---- Content Director CLI ------------------------------------------------------------------------------------------
-CD_CLI="${WF_CD_CLI:-$(ls -t "$SRC_ROOT"/Content-Director/cli/build/libs/cli-*-all.jar 2>/dev/null | head -1 || true)}"
-[ -f "$CD_CLI" ] || die "Content Director CLI jar missing; build: cd $SRC_ROOT/Content-Director && flock -w 7200 /tmp/wf-gradle.lock gradle :cli:fatJar"
+# ---- Modpack Assembler CLI ------------------------------------------------------------------------------------------
+CD_CLI="${WF_CD_CLI:-$(ls -t "$SRC_ROOT"/ModpackAssembler/cli/build/libs/cli-*-all.jar 2>/dev/null | head -1 || true)}"
+[ -f "$CD_CLI" ] || die "Modpack Assembler CLI jar missing; build: cd $SRC_ROOT/ModpackAssembler && flock -w 7200 /tmp/wf-gradle.lock gradle :cli:fatJar"
 cd_cli() { "$JAVA" -jar "$CD_CLI" "$@"; }
 
 # ---- own mods from source (--local) ---------------------------------------------------------------------------------
@@ -177,11 +177,11 @@ if [ -f "$INSTANCE/.wf-local-jars" ]; then
 fi
 
 # Embedded channel: the in-game director updates snapshot units from it without the live CDN.
-rm -rf "$INSTANCE/config/content-director/local"
-mkdir -p "$INSTANCE/config/content-director"
-cp -r "$CDN/local" "$INSTANCE/config/content-director/local"
-printf '{\n  "packId": "wf2",\n  "channel": "config/content-director/local/channel.json",\n  "distributeClientContent": true\n}\n' \
-    > "$INSTANCE/config/content-director/local.json"
+rm -rf "$INSTANCE/config/modpack-assembler/local"
+mkdir -p "$INSTANCE/config/modpack-assembler"
+cp -r "$CDN/local" "$INSTANCE/config/modpack-assembler/local"
+printf '{\n  "packId": "wf2",\n  "channel": "config/modpack-assembler/local/channel.json",\n  "distributeClientContent": true\n}\n' \
+    > "$INSTANCE/config/modpack-assembler/local.json"
 
 log "apply (client side): mods, config, kubejs"
 cd_cli apply --instance "$INSTANCE" --side client || die "apply failed"
@@ -190,7 +190,7 @@ cd_cli apply --instance "$INSTANCE" --side client || die "apply failed"
 if [ "$LOCAL" -eq 1 ]; then
     local_mods_each build_local
     # Director would re-install the maven jars at launch.
-    rm -f "$INSTANCE"/mods/content-director-*.jar
+    rm -f "$INSTANCE"/mods/modpack-assembler-*.jar
 fi
 
 # Fresh options.txt => accessibility onboarding blocks quick-play.

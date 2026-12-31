@@ -26,7 +26,7 @@ done
 
 [ "$BUILD_LOCAL" -eq 1 ] && "$PACK_DIR/tools/build-local-mods.sh"
 
-CLI="$(ls -t "$SRC_ROOT"/Content-Director/cli/build/libs/cli-*-all.jar | head -1)"
+CLI="$(ls -t "$SRC_ROOT"/ModpackAssembler/cli/build/libs/cli-*-all.jar | head -1)"
 read -r VERSION MC LOADER < <(python3 - "$PACK_DIR" <<'EOF'
 import json, pathlib, sys
 pack = pathlib.Path(sys.argv[1])
@@ -62,10 +62,10 @@ mkdir -p "$DIST" "$OUT/cache"
 # MineAssault packs stay untracked: not in the manifest, never touched by the director.
 assemble() {
     local game="$1" side="$2" client_content="$3"
-    local cd="$game/config/content-director"
+    local cd="$game/config/modpack-assembler"
     mkdir -p "$cd" "$game/mineassault/packs"
     cp -r "$CHANNEL" "$cd/internal"
-    printf '{\n  "packId": "wf2",\n  "channel": "config/content-director/internal/channel.json",\n  "distributeClientContent": %s\n}\n' \
+    printf '{\n  "packId": "wf2",\n  "channel": "config/modpack-assembler/internal/channel.json",\n  "distributeClientContent": %s\n}\n' \
         "$client_content" > "$cd/local.json"
     "$JAVA" -jar "$CLI" apply --instance "$game" --side "$side"
     rm -rf "$cd/cache"

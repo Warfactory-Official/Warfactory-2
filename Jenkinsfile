@@ -63,7 +63,7 @@ tools/build-internal.sh
             }
         }
         stage('Archive') {
-            archiveArtifacts artifacts: 'Warfactory-2/build/internal/dist/*', fingerprint: false, onlyIfSuccessful: true
+            archiveArtifacts artifacts: 'Warfactory-2/build/internal/dist/*,Warfactory-2/build/internal/panel/*', fingerprint: false, onlyIfSuccessful: true
         }
     }
 }

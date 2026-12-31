@@ -53,6 +53,12 @@ tools/auto-build-internal.sh [--force]        # unattended (cron): pull, rebuild
 - Needs this machine: MA pack trees are gitignored local content.
 - CI: Jenkins `Warfactory-2` job (`Jenkinsfile`; archives `build/internal/dist`); `MA_CONTENT` env overrides the MA pack source dir. Retire the `auto-build-internal.sh` cron after cut-over.
 
+## Panel server (node1, `Warfactory 2`)
+
+- Panel startup command fetches `userContent/wf2/start.sh` (copy of `tools/panel/start.sh`) from Jenkins and runs it: every start installs the newest green build; world, `server.properties`, ops, bans, own configs stay.
+- First start without `world/`: `userContent/wf2/map.tar.gz` (1.21.5 map converted to 1.21.1).
+- Jenkins account `panel`: pack job read only.
+
 ## Run client
 
 `./run-client.sh [--local] [--server-connect host[:port]] [--dry-run] [--no-launch]`

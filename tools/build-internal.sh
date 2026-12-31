@@ -5,6 +5,7 @@
 #   tools/build-internal.sh --build-local    tools/build-local-mods.sh first
 #   tools/build-internal.sh --out <dir>      default build/internal
 #
+# <out>/panel = complete server for tools/panel/start.sh.
 # Upload <out>/dist/*. Maven/GitHub units re-resolve every launch => testers track snapshots between builds.
 set -euo pipefail
 
@@ -127,4 +128,12 @@ echo ">> zips"
 ( cd "$OUT/client" && zip -qr -1 "$DIST/wf2-internal-client-$RELEASE.zip" . )
 ( cd "$OUT/server" && zip -qr -1 "$DIST/wf2-internal-server-$RELEASE.zip" . )
 ( cd "$DIST" && sha256sum ./*.zip > SHA256SUMS )
+
+# Panel host cannot reach repo.warfactory.co (no NAT hairpin) => maven units included.
+echo ">> panel bundle"
+rm -rf "$OUT/panel"
+mkdir -p "$OUT/panel"
+"$JAVA" -jar "$CLI" apply --instance "$OUT/server" --side server
+rm -rf "$OUT/server/config/modpack-assembler/cache"
+tar -C "$OUT/server" -czf "$OUT/panel/wf2-server.tar.gz" .
 ls -la "$DIST"

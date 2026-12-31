@@ -52,12 +52,16 @@ node {
                     }
                 }
                 stage('Pack') {
-                    dir('Warfactory-2') {
-                        sh '''
+                    // Anonymous GitHub API = 60 requests/h per address.
+                    withCredentials([usernamePassword(credentialsId: 'github-token', usernameVariable: 'GH_USER', passwordVariable: 'GITHUB_TOKEN')]) {
+                        dir('Warfactory-2') {
+                            sh '''
 set -e
+[ "$GITHUB_TOKEN" != unset ] || unset GITHUB_TOKEN
 ls "$MA_CONTENT"/*/pack.mcmeta > /dev/null || { echo "MineAssault packs missing in $MA_CONTENT" >&2; exit 1; }
 tools/build-internal.sh
 '''
+                        }
                     }
                 }
             }

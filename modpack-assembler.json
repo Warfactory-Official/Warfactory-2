@@ -126,7 +126,7 @@
             "source": {
                 "type": "github",
                 "repository": "ColinVaughn/Tessellate",
-                "assetPattern": "^tessellate-neoforge-.*\\.jar$"
+                "assetPattern": "^tessellate-neoforge-1\\.4\\.2\\.jar$"
             }
         }
     }

@@ -9,7 +9,7 @@ delivered by [Modpack Assembler](../ModpackAssembler).
 |---|---|---|
 | Our mods on repo.warfactory.co | `modpack-assembler.json` `mods`, maven units | every launch (newest snapshot build) |
 | Tessellate-patched GregTech 8, AE2 | `modpack-assembler.json` `gtceu`, `ae2`, maven `com.wf.tessellate` | every launch (newest snapshot build) |
-| Tessellate (stock) | `modpack-assembler.json` `tessellate` (GitHub release `ColinVaughn/Tessellate`) (`side: server`); Architectury = lockfile (BOTH) | every launch |
+| Tessellate (stock) | `modpack-assembler.json` `tessellate` (GitHub release `ColinVaughn/Tessellate`) (`side: server`); FIXME held at 1.4.2: 1.4.3 + 1.4.4 crash on any AE2 network (`EnergyServiceMixin` lock null); unhold once fixed upstream; Architectury = lockfile (BOTH) | every launch |
 | Voxy (our fork) | `modpack-assembler.json`, GitHub `latest` release; client zip: `tools/slim-voxy.py`. ARR, author permits our builds => NEVER on CurseForge/Modrinth | every launch (new release => full jar) |
 | Third-party | `pakku-lock.json` (CurseForge) | republish |
 | C2ME + C2ME OpenCL (`c2me-ocl`, `SERVER`) | `pakku-lock.json` (Modrinth); `config/c2me.toml` `openclAccel.enabled=false` | republish |

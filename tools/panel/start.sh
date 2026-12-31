@@ -21,6 +21,11 @@ if [ -n "$want" ] && [ "$want" != "$have" ]; then
   fi
   rm -rf .wf2-new .wf2-new.tgz
 fi
+if [ ! -f run.sh ]; then
+  echo "[wf2] installing the seed bundle"
+  get "$FILES/wf2-server.tar.gz" -o .wf2-new.tgz && tar -xzf .wf2-new.tgz && echo seed > .wf2-build
+  rm -f .wf2-new.tgz
+fi
 [ -f run.sh ] || { echo "[wf2] nothing installed and no build available" >&2; exit 1; }
 
 if [ ! -f world/level.dat ]; then

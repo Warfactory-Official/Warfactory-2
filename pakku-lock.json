@@ -1733,7 +1733,7 @@
                 "AsxBGLCB3iKl1FyM"
             ],
             "type": "MOD",
-            "side": "BOTH",
+            "side": "CLIENT",
             "slug": {
                 "curseforge": "notenoughrecipebook",
                 "modrinth": "notenoughrecipebook"
@@ -2048,7 +2048,7 @@
                 "ZznrFapkJbyWX38l"
             ],
             "type": "MOD",
-            "side": "BOTH",
+            "side": "CLIENT",
             "slug": {
                 "curseforge": "shatterbyte-lib",
                 "modrinth": "shatterbyte-lib"

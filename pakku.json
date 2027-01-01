@@ -20,6 +20,12 @@
         "dynamiclights-reforged": {
             "side": "CLIENT"
         },
+        "notenoughrecipebook": {
+            "side": "CLIENT"
+        },
+        "shatterbyte-lib": {
+            "side": "CLIENT"
+        },
         "immediatelyfast": {
             "side": "CLIENT"
         },

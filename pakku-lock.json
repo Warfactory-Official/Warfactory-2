@@ -1728,67 +1728,70 @@
             ]
         },
         {
-            "pakku_id": "adwR3ueJOrwEsxLK",
+            "pakku_id": "3varvOReaFOZSdyS",
+            "pakku_links": [
+                "AsxBGLCB3iKl1FyM"
+            ],
             "type": "MOD",
             "side": "BOTH",
             "slug": {
-                "curseforge": "no-recipe-book-system",
-                "modrinth": "no-recipe-book-system"
+                "curseforge": "notenoughrecipebook",
+                "modrinth": "notenoughrecipebook"
             },
             "name": {
-                "curseforge": "No Recipe Book System",
-                "modrinth": "No Recipe Book System"
+                "curseforge": "Not Enough Recipe Book [NERB]",
+                "modrinth": "Not Enough Recipe Book [NERB]"
             },
             "id": {
-                "curseforge": "1548750",
-                "modrinth": "yvLSV8zA"
+                "curseforge": "738663",
+                "modrinth": "bQh7xzFq"
             },
             "files": [
                 {
                     "type": "curseforge",
-                    "file_name": "norecipebooksystem-universal-1.21.1-1.1.1.jar",
+                    "file_name": "nerb-neoforge-0.6.2.1-1.21.1.jar",
                     "mc_versions": [
                         "1.21.1"
                     ],
                     "loaders": [
-                        "fabric",
-                        "forge",
                         "neoforge"
                     ],
                     "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/9359/900/norecipebooksystem-universal-1.21.1-1.1.1.jar",
-                    "id": "9359900",
-                    "parent_id": "1548750",
+                    "url": "https://edge.forgecdn.net/files/10118/579/nerb-neoforge-0.6.2.1-1.21.1.jar",
+                    "id": "10118579",
+                    "parent_id": "738663",
                     "hashes": {
-                        "sha1": "164bc4179031847888c060a70c4758bcc3d172a5",
-                        "md5": "9b73595a589b14b10de82c5e9345aef6"
+                        "sha1": "4cbe7bc85a2dc12820c6e88355dd3eed7dfeaea8",
+                        "md5": "058b054ea7413265ac9e8c4b79f60a81"
                     },
-                    "required_dependencies": [],
-                    "size": 82795,
-                    "date_published": "2026-10-29T07:32:45.640Z"
+                    "required_dependencies": [
+                        "916747"
+                    ],
+                    "size": 50018,
+                    "date_published": "2026-12-07T18:09:32.247Z"
                 },
                 {
                     "type": "modrinth",
-                    "file_name": "norecipebooksystem-universal-1.21.1-1.1.1.jar",
+                    "file_name": "nerb-neoforge-0.6.2.1+1.21.1.jar",
                     "mc_versions": [
                         "1.21.1"
                     ],
                     "loaders": [
-                        "fabric",
-                        "forge",
                         "neoforge"
                     ],
                     "release_type": "release",
-                    "url": "https://cdn.modrinth.com/data/yvLSV8zA/versions/p5LOmjdM/norecipebooksystem-universal-1.21.1-1.1.1.jar",
-                    "id": "p5LOmjdM",
-                    "parent_id": "yvLSV8zA",
+                    "url": "https://cdn.modrinth.com/data/bQh7xzFq/versions/xYoXxIVs/nerb-neoforge-0.6.2.1+1.21.1.jar",
+                    "id": "xYoXxIVs",
+                    "parent_id": "bQh7xzFq",
                     "hashes": {
-                        "sha512": "cd06e1a4e8cec652b778b09065d541d011c123b50944f4c597e6b280105337b2cc0ad16bfee1ec7bf8cd3f7ac3add178a6794d262d74fb7204073d7ee609fd9f",
-                        "sha1": "164bc4179031847888c060a70c4758bcc3d172a5"
+                        "sha512": "d3cb9bd1190d57ca1b8d831903ab43ec76a4ea9ce12edc762de5a84ea28d326e11c3b9bc7bbc470554ec0ecc051b612c764c7368eeabd0bedcd746a37bd45c26",
+                        "sha1": "4cbe7bc85a2dc12820c6e88355dd3eed7dfeaea8"
                     },
-                    "required_dependencies": [],
-                    "size": 82795,
-                    "date_published": "2026-10-29T07:30:50.176626Z"
+                    "required_dependencies": [
+                        "RH2KUdKJ"
+                    ],
+                    "size": 50018,
+                    "date_published": "2026-12-07T18:09:30.608529Z"
                 }
             ]
         },
@@ -2036,6 +2039,74 @@
                     "required_dependencies": [],
                     "size": 77326,
                     "date_published": "2024-10-21T20:44:51.147209Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "AsxBGLCB3iKl1FyM",
+            "pakku_links": [
+                "ZznrFapkJbyWX38l"
+            ],
+            "type": "MOD",
+            "side": "BOTH",
+            "slug": {
+                "curseforge": "shatterbyte-lib",
+                "modrinth": "shatterbyte-lib"
+            },
+            "name": {
+                "curseforge": "ShatterLib | OctoLib",
+                "modrinth": "ShatterLib | OctoLib"
+            },
+            "id": {
+                "curseforge": "916747",
+                "modrinth": "RH2KUdKJ"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "OctoLib-NEOFORGE-0.6.3.3-1.21.jar",
+                    "mc_versions": [
+                        "1.21.1"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9809/320/OctoLib-NEOFORGE-0.6.3.3-1.21.jar",
+                    "id": "9809320",
+                    "parent_id": "916747",
+                    "hashes": {
+                        "sha1": "13f9804713b57daf4b1f3a519dabd3225c51ef67",
+                        "md5": "785fda1e201c6e69578f145c4e653c34"
+                    },
+                    "required_dependencies": [
+                        "419699"
+                    ],
+                    "size": 546125,
+                    "date_published": "2026-11-25T13:09:35.243Z"
+                },
+                {
+                    "type": "modrinth",
+                    "file_name": "OctoLib-NEOFORGE-0.6.3.3+1.21.jar",
+                    "mc_versions": [
+                        "1.21.1"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://cdn.modrinth.com/data/RH2KUdKJ/versions/aIleBDMN/OctoLib-NEOFORGE-0.6.3.3+1.21.jar",
+                    "id": "aIleBDMN",
+                    "parent_id": "RH2KUdKJ",
+                    "hashes": {
+                        "sha512": "f7b2b16890a5c4cc361f2b8352643d29a7608c57099136f27b3320bed0b90ec8013bc2a1ae20a165cf207f980b32557c7f770007fce44ea1cdae50b679478a8e",
+                        "sha1": "13f9804713b57daf4b1f3a519dabd3225c51ef67"
+                    },
+                    "required_dependencies": [
+                        "lhGA9TYQ"
+                    ],
+                    "size": 546125,
+                    "date_published": "2026-11-25T13:09:29.055723Z"
                 }
             ]
         },

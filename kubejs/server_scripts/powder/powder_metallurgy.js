@@ -6,7 +6,7 @@ const POWDERS = {
     'gtceu:steel': { temp: 1400, eut: 120, press: 120, blend: ['gtceu:iron_dust', 'gtceu:small_carbon_dust'] },
     'gtceu:neodymium': { temp: 1300, eut: 480, press: 480, ticks: 1200, only: true, binder: 'gtceu:small_iron_dust' },
     'gtceu:samarium': { temp: 1500, eut: 7680, press: 1920, ticks: 600, only: true, binder: 'gtceu:small_cobalt_dust' },
-    'wfcore:tungsten_heavy_alloy': { temp: 1750, eut: 1920, press: 480, ticks: 800, only: true },
+    'wfcore:tungsten_heavy_alloy': { temp: 1750, eut: 7680, press: 1920, ticks: 800, only: true },
     'gtceu:tungsten_carbide': { temp: 1700, eut: 1920, press: 480, ticks: 800, only: true, binder: 'gtceu:small_cobalt_dust' },
     'wfcore:boron_carbide': { temp: 2400, eut: 1920, press: 480, ticks: 800 },
     'gtceu:tantalum_carbide': { temp: 2200, eut: 1920, press: 480, ticks: 800, only: true, binder: 'gtceu:small_cobalt_dust' },

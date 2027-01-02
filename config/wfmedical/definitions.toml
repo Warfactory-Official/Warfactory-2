@@ -1,0 +1,427 @@
+# =============================================================================
+# Warfactory Medical - Data-driven trauma & treatment definitions
+# =============================================================================
+# This file is copied to <config>/wfmedical/definitions.toml on first launch and
+# then parsed by MedicalDefinitions.java. Edit the copy in your config folder to
+# customise injuries and medical items without touching code.
+#
+# Schema
+# ------
+# [[trauma]] tables (one per injury type):
+#   id                          string  unique trauma id
+#   category                    string  TraumaCategory enum name (BRUISE, LACERATION,
+#                                       FRACTURE, BURN, INTERNAL_BLEEDING, PUNCTURE,
+#                                       CRUSH_INJURY, RADIATION_BURN, CHEMICAL_BURN)
+#   major                       bool    permanently reduces max health until treated
+#   severityContribution        float   base severity added when this trauma is created
+#   painPerSeverity             float   pain (0..1 scale) contributed per unit severity
+#   bleedingPerSeverity         float   blood loss in ml/tick per unit severity
+#   healSpeedPerTick            float   natural severity healed per tick (0 = never)
+#   canReopen                   bool    can start bleeding again after treatment
+#   permanent                   bool    never heals naturally (needs treatment)
+#   movementModifier            float   movement speed multiplier while active (1.0 = none)
+#   healthReductionPerSeverity  float   max-health points removed per unit severity (major)
+#   maxSeverity                 float   clamp for merged/aggregated severity
+#   mergeable                   bool    compatible instances may merge to bound counts
+#   treatmentActions            array   How this trauma responds to each treatment action. Each entry is
+#                                       "ACTION[=EFFECT[:factor]]". Omitting an action means it does NOTHING
+#                                       to this trauma (e.g. no REDUCE_BLEEDING -> bandages are useless on it).
+#                                       ACTION: REDUCE_BLEEDING, SUTURE_WOUND, STABILIZE_FRACTURE, BOOST_CLOTTING,
+#                                               HEAL_TRAUMA, TREAT_BURN, TREAT_RADIATION
+#                                       EFFECT: STOP (bleed -> 0), REDUCE:factor (bleed -> factor, 0..1),
+#                                               SUTURE (stop + close + mend), STABILIZE (fracture), HEAL (severity)
+#                                       A bare "ACTION" uses a sensible default (REDUCE_BLEEDING=REDUCE:0.25,
+#                                       BOOST_CLOTTING=REDUCE:0.3, SUTURE_WOUND=SUTURE, HEAL_TRAUMA=HEAL, ...).
+#                                       Examples: "REDUCE_BLEEDING=STOP", "REDUCE_BLEEDING=REDUCE:0.5"
+#
+# [[treatment]] tables (one per medical item):
+#   item              string  item id (registry name) the treatment is bound to
+#   action            string  TreatmentAction enum name
+#   categories        array   TraumaCategory names this item may act on ([] = any)
+#   magnitude         float   generic strength (bleeding reduction, heal amount, etc.)
+#   bloodRestoreMl    float   blood restored on use, in ml
+#   useDurationTicks  int     item use / channel duration in ticks
+#   removesTrauma     bool    whether a successful application removes the trauma
+#
+# [[substance]] tables (one per injectable item - opioids & antidotes):
+#   id                string  unique substance id
+#   item              string  item id (registry name) that injects this substance
+#   painSuppression   float   perceived-pain mask (0..1) applied on injection (opioid)
+#   doseLoad          float   amount added to the player's drug load per injection (opioid)
+#   overdoseThreshold float   drug load at/above which an overdose unconsciousness triggers
+#   unconsciousTicks  int     unconscious duration in ticks
+#   lethalThreshold   float   drug load at/above which the overdose also drains health (<=0 disables)
+#   antidote          bool    true = reverses an overdose instead of causing one
+#   reversalAmount    float   drug load removed by a single antidote injection
+#   useDurationTicks  int     injection channel duration in ticks
+#   bloodRestoreMl    float   optional secondary blood restore, in ml (usually 0)
+# =============================================================================
+
+
+# ------------------------------ TRAUMA TYPES ---------------------------------
+
+# Minor bruise: regenerates on its own, no bleeding, tiny pain.
+[[trauma]]
+id = "bruise"
+category = "BRUISE"
+major = false
+severityContribution = 0.3
+painPerSeverity = 0.15
+bleedingPerSeverity = 0.0
+healSpeedPerTick = 0.0008
+canReopen = false
+permanent = false
+movementModifier = 1.0
+healthReductionPerSeverity = 0.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["HEAL_TRAUMA"]
+
+# Blunt force trauma: soft-tissue impact from falls and punches. Regenerates on its own, never bleeds,
+# and does not eat into max health. Hard enough impacts may still fracture a bone (a separate injury).
+[[trauma]]
+id = "blunt_force_trauma"
+category = "BRUISE"
+major = false
+severityContribution = 1.0
+painPerSeverity = 0.35
+bleedingPerSeverity = 0.0
+healSpeedPerTick = 0.0006
+canReopen = false
+permanent = false
+movementModifier = 1.0
+# Minor, so healthReductionPerSeverity lowers CURRENT health only (recoverable as it self-heals), not max.
+# 12 * severity HP: a ~10-block fall (severity ~0.6) costs ~7 HP, roughly matching a vanilla fall.
+healthReductionPerSeverity = 12.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["HEAL_TRAUMA"]
+
+# Small laceration: light bleeding. A bandage fully stops the bleed; a suture kit closes it and it then
+# mends quickly on its own.
+[[trauma]]
+id = "laceration_small"
+category = "LACERATION"
+major = false
+severityContribution = 0.4
+painPerSeverity = 0.2
+bleedingPerSeverity = 0.4
+healSpeedPerTick = 0.0010
+canReopen = true
+permanent = false
+movementModifier = 1.0
+healthReductionPerSeverity = 1.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["REDUCE_BLEEDING=STOP", "SUTURE_WOUND", "HEAL_TRAUMA"]
+
+# Large laceration: heavy bleeding, can reopen. A bandage fully stops the bleed (but the wound stays open
+# until treated); a suture kit closes it and it then mends on its own over roughly a minute.
+[[trauma]]
+id = "laceration_large"
+category = "LACERATION"
+major = true
+severityContribution = 0.8
+painPerSeverity = 0.6
+bleedingPerSeverity = 1.2
+healSpeedPerTick = 0.0010
+canReopen = true
+permanent = false
+movementModifier = 1.0
+healthReductionPerSeverity = 4.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["REDUCE_BLEEDING=STOP", "SUTURE_WOUND", "HEAL_TRAUMA"]
+
+# Fracture: no bleeding but strong movement penalty; stabilised with a splint. The leg-fracture speed
+# penalty is applied by the engine (legFractureSpeedMultiplier) and only affects legs, so movementModifier
+# stays 1.0 here to avoid double-slowing legs and to keep arm fractures from slowing walking.
+[[trauma]]
+id = "fracture"
+category = "FRACTURE"
+major = true
+severityContribution = 0.9
+painPerSeverity = 0.5
+bleedingPerSeverity = 0.0
+healSpeedPerTick = 0.00005
+canReopen = false
+permanent = false
+movementModifier = 1.0
+healthReductionPerSeverity = 3.0
+maxSeverity = 1.0
+mergeable = false
+treatmentActions = ["STABILIZE_FRACTURE", "HEAL_TRAUMA"]
+
+# Burn: painful, slight bleeding, treated with ointment.
+[[trauma]]
+id = "burn"
+category = "BURN"
+major = true
+severityContribution = 0.6
+painPerSeverity = 0.55
+bleedingPerSeverity = 0.1
+healSpeedPerTick = 0.0002
+canReopen = false
+permanent = false
+movementModifier = 1.0
+healthReductionPerSeverity = 3.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["TREAT_BURN", "HEAL_TRAUMA"]
+
+# Internal bleeding: severe, hidden, high blood loss; needs surgery/medkit.
+[[trauma]]
+id = "internal_bleeding"
+category = "INTERNAL_BLEEDING"
+major = true
+severityContribution = 0.9
+painPerSeverity = 0.4
+bleedingPerSeverity = 2.0
+healSpeedPerTick = 0.0
+canReopen = false
+permanent = true
+movementModifier = 1.0
+healthReductionPerSeverity = 2.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["BOOST_CLOTTING=REDUCE:0.3", "SUTURE_WOUND=SUTURE", "HEAL_TRAUMA"]
+
+# Puncture: deep wound, bleeds, can reopen. A bandage fully stops the bleed; a suture kit closes it and it
+# then mends on its own over roughly a minute.
+[[trauma]]
+id = "puncture"
+category = "PUNCTURE"
+major = true
+severityContribution = 0.7
+painPerSeverity = 0.5
+bleedingPerSeverity = 0.9
+healSpeedPerTick = 0.0010
+canReopen = true
+permanent = false
+movementModifier = 1.0
+healthReductionPerSeverity = 3.5
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["REDUCE_BLEEDING=STOP", "SUTURE_WOUND", "HEAL_TRAUMA"]
+
+# Crush injury: blunt trauma, big health hit, mild bleeding. A dressing (REDUCE_BLEEDING) can stop the
+# bleed, but the crush itself is only healed by a medkit (HEAL_TRAUMA) -- until then it keeps hurting
+# and blocks the limb from recovering.
+[[trauma]]
+id = "crush_injury"
+category = "CRUSH_INJURY"
+major = true
+severityContribution = 0.8
+painPerSeverity = 0.6
+bleedingPerSeverity = 0.3
+healSpeedPerTick = 0.00008
+canReopen = false
+permanent = false
+movementModifier = 0.85
+healthReductionPerSeverity = 4.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["REDUCE_BLEEDING=STOP", "HEAL_TRAUMA"]
+
+# Radiation burn: permanent until treated with anti-rad, ongoing damage.
+[[trauma]]
+id = "radiation_burn"
+category = "RADIATION_BURN"
+major = true
+severityContribution = 0.7
+painPerSeverity = 0.45
+bleedingPerSeverity = 0.0
+healSpeedPerTick = 0.0
+canReopen = false
+permanent = true
+movementModifier = 1.0
+healthReductionPerSeverity = 4.0
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["TREAT_RADIATION", "HEAL_TRAUMA"]
+
+# Chemical burn: corrosive, painful, treated with ointment.
+[[trauma]]
+id = "chemical_burn"
+category = "CHEMICAL_BURN"
+major = true
+severityContribution = 0.65
+painPerSeverity = 0.5
+bleedingPerSeverity = 0.2
+healSpeedPerTick = 0.0001
+canReopen = false
+permanent = false
+movementModifier = 1.0
+healthReductionPerSeverity = 3.5
+maxSeverity = 1.0
+mergeable = true
+treatmentActions = ["TREAT_BURN", "HEAL_TRAUMA"]
+
+
+# ------------------------------- TREATMENTS ----------------------------------
+
+# Bandage: stops bleeding on open wounds (cuts, punctures, and the bleed from crush wounds).
+[[treatment]]
+item = "wfmedical:bandage"
+action = "REDUCE_BLEEDING"
+categories = ["LACERATION", "PUNCTURE", "CRUSH_INJURY"]
+magnitude = 0.5
+bloodRestoreMl = 0.0
+useDurationTicks = 60
+removesTrauma = false
+
+# Splint: stabilises a fracture so it can heal.
+[[treatment]]
+item = "wfmedical:splint"
+action = "STABILIZE_FRACTURE"
+categories = ["FRACTURE"]
+magnitude = 1.0
+bloodRestoreMl = 0.0
+useDurationTicks = 60
+removesTrauma = false
+
+# Suture kit: closes lacerations/punctures so they cannot reopen; only stop for internal bleeding, and they then mend on their own. Quick to
+# apply so it can be a mainstay item rather than a fallback.
+[[treatment]]
+item = "wfmedical:suture_kit"
+action = "SUTURE_WOUND"
+categories = ["LACERATION", "PUNCTURE", "INTERNAL_BLEEDING"]
+magnitude = 1.0
+bloodRestoreMl = 0.0
+useDurationTicks = 60
+removesTrauma = false
+
+# Blood bag: restores blood volume, no trauma effect.
+[[treatment]]
+item = "wfmedical:blood_bag"
+action = "RESTORE_BLOOD"
+categories = []
+magnitude = 0.0
+bloodRestoreMl = 1000.0
+useDurationTicks = 120
+removesTrauma = false
+
+# Painkillers: GENERAL numbing – masks perceived pain across the whole body without healing injuries.
+[[treatment]]
+item = "wfmedical:painkillers"
+action = "REDUCE_PAIN"
+categories = []
+magnitude = 0.5
+bloodRestoreMl = 0.0
+useDurationTicks = 30
+removesTrauma = false
+
+# Local anesthetic: LOCALIZED numbing,  strongly numbs a single limb (the selected one, else whichever
+# hurts most). Highly effective but limited to that limb; never heals the injury.
+[[treatment]]
+item = "wfmedical:local_anesthetic"
+action = "NUMB_LIMB"
+categories = []
+magnitude = 0.9
+bloodRestoreMl = 0.0
+useDurationTicks = 50
+removesTrauma = false
+
+# Hemostatic agent: total bleeding x (1 - magnitude) for clottingAgentDurationTicks; small wounds also self-clot.
+[[treatment]]
+item = "wfmedical:hemostatic"
+action = "BOOST_CLOTTING"
+categories = []
+magnitude = 0.6
+bloodRestoreMl = 0.0
+useDurationTicks = 50
+removesTrauma = false
+
+# Tourniquet: toggles a limb tourniquet; bleed and speed scaling live in MedicalConfig.
+[[treatment]]
+item = "wfmedical:tourniquet"
+action = "APPLY_TOURNIQUET"
+categories = []
+magnitude = 0.0
+bloodRestoreMl = 0.0
+useDurationTicks = 30
+removesTrauma = false
+
+# Medkit: general-purpose, fully heals (removes) most trauma and restores blood. Deliberately slow to apply
+# (9s) -- the premium "fix it now" tool, whereas bandages/suture kits are the fast everyday items.
+[[treatment]]
+item = "wfmedical:medkit"
+action = "HEAL_TRAUMA"
+categories = []
+magnitude = 1.0
+bloodRestoreMl = 250.0
+useDurationTicks = 180
+removesTrauma = true
+
+# Burn ointment: treats burns and chemical burns.
+[[treatment]]
+item = "wfmedical:burn_ointment"
+action = "TREAT_BURN"
+categories = ["BURN", "CHEMICAL_BURN"]
+magnitude = 0.8
+bloodRestoreMl = 0.0
+useDurationTicks = 60
+removesTrauma = false
+
+# Anti-rad shot: treats radiation burns.
+[[treatment]]
+item = "wfmedical:antirad_shot"
+action = "TREAT_RADIATION"
+categories = ["RADIATION_BURN"]
+magnitude = 1.0
+bloodRestoreMl = 0.0
+useDurationTicks = 40
+removesTrauma = true
+
+
+# ------------------------------ SUBSTANCES -----------------------------------
+
+# Morphine: strong opioid analgesic. Grants near-total pain immunity but each dose adds to an
+# accumulating drug load that decays slowly; re-dosing to stay pain-free stacks toward the overdose
+# threshold, at which point the player passes out (unconscious, movement locked). A very high load
+# (lethalThreshold) additionally causes a slow respiratory-depression health drain during the unconsciousness.
+[[substance]]
+id = "morphine"
+item = "wfmedical:morphine_syringe"
+painSuppression = 1.0
+doseLoad = 0.55
+overdoseThreshold = 1.0
+unconsciousTicks = 200
+lethalThreshold = 1.6
+antidote = false
+reversalAmount = 0.0
+useDurationTicks = 40
+bloodRestoreMl = 0.0
+
+# Naloxone: opioid antidote. Slams drug load down, ends the unconsciousness immediately and drops pain
+# suppression back to zero (all the masked pain comes rushing back) - the counter-play to an overdose.
+[[substance]]
+id = "naloxone"
+item = "wfmedical:naloxone_syringe"
+painSuppression = 0.0
+doseLoad = 0.0
+overdoseThreshold = 0.0
+unconsciousTicks = 0
+lethalThreshold = 0.0
+antidote = true
+reversalAmount = 3.0
+useDurationTicks = 30
+bloodRestoreMl = 0.0
+
+# Combat Stimulant I: speed + pain immunity for effectTicks, then the masked overdose knocks the user out
+# (naloxone before the end avoids it). Any second dose or opioid on top overdoses at once.
+[[substance]]
+id = "combat_stimulant_i"
+item = "wfmedical:combat_stimulant_i"
+painSuppression = 0.0
+doseLoad = 0.9
+overdoseThreshold = 1.0
+unconsciousTicks = 200
+lethalThreshold = 1.6
+antidote = false
+reversalAmount = 0.0
+useDurationTicks = 40
+bloodRestoreMl = 0.0
+clottingBoost = 0.0
+stimulantStrength = 0.97
+effectTicks = 3600

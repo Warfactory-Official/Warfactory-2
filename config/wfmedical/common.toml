@@ -1,0 +1,13 @@
+# Absent keys = mod defaults.
+[pain]
+	bleedingRateMultiplier = 0.9
+	tourniquetBleedMultiplier = 0.05
+
+[features]
+	headDepletionInstakill = true
+
+[balance]
+	woundZoneHead = 3.0
+	woundZoneTorso = 1.8
+	resolveHealthFraction = 0.0
+	downedFinishEnergy = 8.0

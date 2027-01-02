@@ -121,8 +121,9 @@
             "name": "Tessellate",
             "side": "server",
             "source": {
-                "type": "maven",
-                "coordinates": "com.wf.tessellate:tessellate-neoforge-held"
+                "type": "github",
+                "repository": "ColinVaughn/Tessellate",
+                "assetPattern": "^tessellate-neoforge-1\\.4\\.5\\.jar$"
             }
         }
     }

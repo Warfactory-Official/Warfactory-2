@@ -9,7 +9,7 @@ delivered by [Modpack Assembler](../ModpackAssembler).
 |---|---|---|
 | Our mods, published to repo.warfactory.co, downloaded from cdn.warfactory.co (same maven through Cloudflare's cache; `repo` stays DNS only: > 100 MB uploads) | `modpack-assembler.json` `mods`, maven units | every launch (newest snapshot build) |
 | Tessellate-patched GregTech 8, AE2 | `modpack-assembler.json` `gtceu`, `ae2`, maven `com.wf.tessellate` | every launch (newest snapshot build) |
-| Tessellate (stock) | `modpack-assembler.json` `tessellate` maven `com.wf.tessellate:tessellate-neoforge-held` = GitHub release jar of `ColinVaughn/Tessellate`, uploaded by hand (`side: server`); FIXME held at 1.4.2: 1.4.3 + 1.4.4 crash on any AE2 network (`EnergyServiceMixin` lock null); unhold once fixed upstream; Architectury = lockfile (BOTH) | every launch |
+| Tessellate (stock) | `modpack-assembler.json` `tessellate`, GitHub release of `ColinVaughn/Tessellate` (`side: server`), pinned to 1.4.5: 1.4.3 + 1.4.4 crash on any AE2 network; Architectury = lockfile (BOTH) | pin change + republish |
 | Voxy (our fork) | `modpack-assembler.json`, maven `com.golem.voxy`; client zip: `tools/slim-voxy.py`. ARR, author permits our builds => NEVER on CurseForge/Modrinth | every launch (new build => full jar) |
 | Third-party | `pakku-lock.json` (CurseForge) | republish |
 | C2ME + C2ME OpenCL (`c2me-ocl`, `SERVER`) | `pakku-lock.json` (Modrinth); `config/c2me.toml` `openclAccel.enabled=false` | republish |
